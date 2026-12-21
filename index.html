@@ -3,25 +3,76 @@
 
 <head>
   <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Luis Manuel García Rivero | Ingeniero en Información - Portafolio Interactivo</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <title>Luis Manuel García Rivero | Ingeniero en Información &amp; Automatización TI</title>
   <meta name="description"
-    content="Portafolio profesional interactivo de Luis Manuel García Rivero. Ingeniero en Información, especialista en optimización, automatización de procesos y liderazgo de proyectos.">
+    content="Portafolio profesional de Luis Manuel García Rivero, Ingeniero en Información especializado en automatización de procesos empresariales, desarrollo web y gestión integral de proyectos TI.">
   <meta name="keywords"
-    content="Luis Manuel Garcia Rivero, Ingeniero en Informacion, Portafolio, SISPRO, Papeles Venezolanos, Vida UNITEC, Valencia Venezuela">
+    content="Luis Manuel Garcia Rivero, Ingeniero en Informacion, Automatizacion TI, Desarrollo Web, Portafolio, SISPRO, Papeles Venezolanos, Vida UNITEC, Valencia Venezuela">
+  <meta name="author" content="Luis Manuel García Rivero">
+  <meta name="robots" content="index, follow">
+  <meta name="theme-color" content="#07090e">
+  <link rel="canonical" href="https://luismanuelgr.github.io/">
+
+  <!-- Open Graph / LinkedIn / WhatsApp -->
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="es_VE">
+  <meta property="og:site_name" content="Portafolio | Luis Manuel García Rivero">
+  <meta property="og:url" content="https://luismanuelgr.github.io/">
+  <meta property="og:title" content="Luis Manuel García Rivero | Ingeniero en Información &amp; Automatización TI">
+  <meta property="og:description"
+    content="Ingeniero en Información orientado a la automatización de procesos, desarrollo web y gestión integral de proyectos TI. Explora trayectoria, casos de estudio y certificaciones.">
+  <meta property="og:image" content="https://luismanuelgr.github.io/luis_headshot.png">
+  <meta property="og:image:alt" content="Retrato profesional de Luis Manuel García Rivero, Ingeniero en Información">
+  <meta property="og:image:width" content="880">
+  <meta property="og:image:height" content="1197">
+
+  <!-- Twitter Card -->
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Luis Manuel García Rivero | Ingeniero en Información &amp; Automatización TI">
+  <meta name="twitter:description"
+    content="Especialista en aplicaciones web, automatización de procesos empresariales y liderazgo de proyectos TI.">
+  <meta name="twitter:image" content="https://luismanuelgr.github.io/luis_headshot.png">
+
+  <!-- Structured Data (JSON-LD) -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "Person",
+    "name": "Luis Manuel García Rivero",
+    "jobTitle": "Ingeniero en Información",
+    "url": "https://luismanuelgr.github.io/",
+    "image": "https://luismanuelgr.github.io/luis_headshot.png",
+    "email": "mailto:luismanuel1402@gmail.com",
+    "telephone": "+58-424-4598847",
+    "address": {
+      "@type": "PostalAddress",
+      "addressLocality": "Valencia",
+      "addressRegion": "Carabobo",
+      "addressCountry": "VE"
+    },
+    "sameAs": [
+      "https://linkedin.com/in/LuisManuelGarciaRivero",
+      "https://github.com/LuismanuelGR",
+      "https://instagram.com/LUISMANUELGARCIARIVERO"
+    ]
+  }
+  </script>
 
   <!-- Favicon Briefcase Icon -->
   <link rel="icon" type="image/svg+xml" href="favicon.svg">
   <link rel="shortcut icon" href="favicon.svg" type="image/x-icon">
 
-  <!-- Google Fonts -->
+  <!-- Preconnect & Google Fonts -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="preconnect" href="https://cdnjs.cloudflare.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800&display=swap"
     rel="stylesheet">
 
   <!-- Font Awesome Icons -->
-  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css"
+    crossorigin="anonymous" referrerpolicy="no-referrer">
 
   <!-- Stylesheet -->
   <link rel="stylesheet" href="styles.css">
@@ -30,7 +81,7 @@
 <body>
 
   <!-- Background Ambient Glow -->
-  <div class="bg-glow-container">
+  <div class="bg-glow-container" aria-hidden="true">
     <div class="glow-orb glow-orb-1"></div>
     <div class="glow-orb glow-orb-2"></div>
     <div class="glow-orb glow-orb-3"></div>
@@ -39,812 +90,937 @@
   <div class="mobile-menu-backdrop" id="mobile-menu-backdrop" aria-hidden="true"></div>
 
   <!-- Floating Glass Navbar -->
-  <nav class="navbar">
+  <nav class="navbar" aria-label="Navegación principal">
     <a href="#hero" class="nav-brand">
-      <i class="fa-solid fa-code text-gradient"></i>
+      <i class="fa-solid fa-code text-gradient" aria-hidden="true"></i>
       <span>Luis Manuel <span class="nav-brand-tag">&lt;Rivero /&gt;</span></span>
     </a>
 
     <ul class="nav-menu" id="nav-menu">
       <li><a href="#about" class="nav-link">Sobre Mí</a></li>
       <li><a href="#timeline" class="nav-link">Trayectoria</a></li>
-      <li><a href="#projects-degrees" class="nav-link">Logros</a></li>
+      <li><a href="#projects" class="nav-link">Proyectos</a></li>
       <li><a href="#skills" class="nav-link">Habilidades</a></li>
       <li><a href="#courses" class="nav-link">Cursos</a></li>
       <li><a href="#contact" class="nav-link">Contacto</a></li>
     </ul>
 
     <div class="nav-actions">
-      <button class="theme-toggle-btn" id="theme-toggle" title="Cambiar Tema (Oscuro/Claro)">
-        <i class="fa-solid fa-moon" id="theme-icon"></i>
+      <button type="button" class="theme-toggle-btn" id="theme-toggle"
+        aria-label="Cambiar tema entre oscuro y claro" title="Cambiar a Modo Claro">
+        <i class="fa-solid fa-moon" id="theme-icon" aria-hidden="true"></i>
       </button>
-      <a href="CV_Luis_Manuel_Garcia_Rivero.pdf" target="_blank" download="CV_Luis_Manuel_Garcia_Rivero.pdf"
-        class="btn btn-secondary btn-icon" id="download-cv-btn" title="Descargar CV Completo (PDF)">
-        <i class="fa-solid fa-file-pdf"></i>
+      <a href="CV_Luis_Manuel_Garcia_Rivero.pdf" target="_blank" rel="noopener noreferrer"
+        download="CV_Luis_Manuel_Garcia_Rivero.pdf" class="btn btn-secondary btn-icon" id="download-cv-btn"
+        aria-label="Descargar CV Completo en PDF" title="Descargar CV Completo (PDF)">
+        <i class="fa-solid fa-file-pdf" aria-hidden="true"></i>
       </a>
       <button class="mobile-toggle" id="mobile-toggle" type="button" aria-label="Abrir menú" aria-controls="nav-menu"
         aria-expanded="false">
-        <i class="fa-solid fa-bars"></i>
+        <i class="fa-solid fa-bars" aria-hidden="true"></i>
       </button>
     </div>
   </nav>
 
-  <!-- Hero Section -->
-  <section class="hero" id="hero">
-    <div class="container">
-      <div class="hero-grid">
-        <div class="hero-content">
-          <div class="hero-badge-group">
-            <span class="hero-pill">
-              <i class="fa-solid fa-graduation-cap"></i> Ingeniero en Información
-            </span>
-            <span class="hero-pill"
-              style="background: rgba(6, 182, 212, 0.12); color: #06b6d4; border-color: rgba(6, 182, 212, 0.3);">
-              <i class="fa-solid fa-shield-halved"></i> Gestión &amp; TI
-            </span>
-          </div>
+  <main id="main-content">
 
-          <h1 class="hero-title">
-            Luis Manuel <br>
-            <span class="text-gradient">García Rivero</span>
-          </h1>
-
-          <p class="hero-bio">
-            Especialista en la creación de aplicaciones web orientadas a la optimización y automatización de procesos
-            empresariales. Cuento con experiencia en la gestión integral de proyectos, desde su planificación
-            hasta la implementación en organizaciones de diversa escala.
-          </p>
-
-          <div class="hero-contact-info">
-            <div class="info-item">
-              <i class="fa-solid fa-location-dot"></i>
-              <span>Valencia, Venezuela</span>
+    <!-- Hero Section -->
+    <section class="hero" id="hero">
+      <div class="container">
+        <div class="hero-grid">
+          <div class="hero-content">
+            <div class="hero-badge-group">
+              <span class="hero-pill hero-pill--violet">
+                <i class="fa-solid fa-graduation-cap" aria-hidden="true"></i> Ingeniero en Información
+              </span>
+              <span class="hero-pill hero-pill--cyan">
+                <i class="fa-solid fa-shield-halved" aria-hidden="true"></i> Gestión &amp; TI
+              </span>
             </div>
-            <div class="info-item">
-              <i class="fa-solid fa-envelope"></i>
-              <span>luismanuel1402@gmail.com</span>
+
+            <h1 class="hero-title">
+              Luis Manuel <br>
+              <span class="text-gradient">García Rivero</span>
+            </h1>
+
+            <p class="hero-bio">
+              Especialista en la creación de aplicaciones web orientadas a la optimización y automatización de procesos
+              empresariales. Cuento con experiencia en la gestión integral de proyectos, desde su planificación
+              hasta la implementación en organizaciones de diversa escala.
+            </p>
+
+            <div class="hero-contact-info">
+              <div class="info-item">
+                <i class="fa-solid fa-location-dot" aria-hidden="true"></i>
+                <span>Valencia, Venezuela</span>
+              </div>
+              <div class="info-item">
+                <i class="fa-solid fa-envelope" aria-hidden="true"></i>
+                <span>luismanuel1402@gmail.com</span>
+              </div>
+              <div class="info-item">
+                <i class="fa-solid fa-phone" aria-hidden="true"></i>
+                <span>(+58) 424-4598847</span>
+              </div>
             </div>
-            <div class="info-item">
-              <i class="fa-solid fa-phone"></i>
-              <span>(+58) 424-4598847</span>
-            </div>
-          </div>
 
-          <div class="hero-cta">
-            <a href="#timeline" class="btn btn-primary">
-              <i class="fa-solid fa-rocket"></i> Explorar Trayectoria
-            </a>
-            <a href="#contact" class="btn btn-secondary">
-              <i class="fa-solid fa-paper-plane"></i> Contactar
-            </a>
-          </div>
-        </div>
-
-        <div class="hero-avatar-wrapper">
-          <div class="avatar-frame">
-            <img src="luis_headshot.png" alt="Luis Manuel García Rivero" class="avatar-img">
-          </div>
-
-          <div class="floating-badge badge-top">
-            <i class="fa-solid fa-award"></i>
-            <div>
-              <h4>Promedio Destacado</h4>
-              <p>UNIVERSIDAD TECNOLÓGICA DEL CENTRO</p>
+            <div class="hero-cta">
+              <a href="CV_Luis_Manuel_Garcia_Rivero.pdf" download="CV_Luis_Manuel_Garcia_Rivero.pdf"
+                class="btn btn-primary" id="hero-download-cv-btn">
+                <i class="fa-solid fa-file-arrow-down" aria-hidden="true"></i> Descargar CV
+              </a>
+              <a href="#projects" class="btn btn-secondary">
+                <i class="fa-solid fa-folder-open" aria-hidden="true"></i> Ver Proyectos
+              </a>
+              <a href="#contact" class="btn btn-ghost">
+                <i class="fa-solid fa-paper-plane" aria-hidden="true"></i> Contactar
+              </a>
             </div>
           </div>
 
-          <div class="floating-badge badge-bottom">
-            <i class="fa-solid fa-users-gear"></i>
-            <div>
-              <h4>Coordinador General</h4>
-              <p>Vida UNITEC (2025 - 2026)</p>
+          <div class="hero-avatar-wrapper">
+            <div class="avatar-frame">
+              <img src="luis_headshot.png"
+                alt="Retrato profesional de Luis Manuel García Rivero, Ingeniero en Información"
+                class="avatar-img" width="880" height="1197" decoding="async" fetchpriority="high">
+            </div>
+
+            <div class="floating-badge badge-top">
+              <i class="fa-solid fa-award" aria-hidden="true"></i>
+              <div>
+                <h4>Promedio Destacado</h4>
+                <p>Universidad Tecnológica del Centro</p>
+              </div>
+            </div>
+
+            <div class="floating-badge badge-bottom">
+              <i class="fa-solid fa-users-gear" aria-hidden="true"></i>
+              <div>
+                <h4>Coordinador General</h4>
+                <p>Vida UNITEC (2025 - 2026)</p>
+              </div>
             </div>
           </div>
-        </div>
 
-        <!-- Metric Counter Cards -->
-        <div class="hero-stats">
-          <div class="glass-card stat-card">
-            <div class="stat-number" data-target="4">0</div>
-            <div class="stat-label">Años de Liderazgo Institucional</div>
-          </div>
-          <div class="glass-card stat-card">
-            <div class="stat-number" data-target="100">%</div>
-            <div class="stat-label">Compromiso en Gestión de TI</div>
-          </div>
-          <div class="glass-card stat-card">
-            <div class="stat-number" data-target="6">0</div>
-            <div class="stat-label">Cursos de Especialización</div>
+          <!-- Metric Counter Cards (real values rendered immediately) -->
+          <div class="hero-stats">
+            <div class="glass-card stat-card">
+              <div class="stat-number" data-target="4" data-suffix="+">4+</div>
+              <div class="stat-label">Años de Liderazgo Institucional</div>
+            </div>
+            <div class="glass-card stat-card">
+              <div class="stat-number" data-target="100" data-suffix="%">100%</div>
+              <div class="stat-label">Compromiso en Gestión de TI</div>
+            </div>
+            <div class="glass-card stat-card">
+              <div class="stat-number" data-target="9" data-suffix="">9</div>
+              <div class="stat-label">Certificaciones Verificadas</div>
+            </div>
           </div>
         </div>
       </div>
-    </div>
-  </section>
+    </section>
 
-  <!-- About & Education Section -->
-  <section id="about">
-    <div class="container">
-      <span class="section-tag">
-        <i class="fa-solid fa-user-gear"></i> Perfil Académico &amp; Profesional
-      </span>
-      <h2 class="section-title">Formación Académica &amp; Investigación</h2>
-      <p class="section-subtitle">
-        Miembro activo del Equipo de Proyectos Vida UNITEC dentro de la Línea de Investigación de Capital Humano,
-        desempeñando roles desde Estudiante hasta Coordinador General.
-      </p>
-
-      <div class="about-grid">
-        <div class="glass-card">
-          <h3><i class="fa-solid fa-graduation-cap text-gradient" style="margin-right: 10px;"></i> Estudios
-            Universitarios</h3>
-
-          <div class="degree-card">
-            <div class="degree-title">Ingeniería en Información</div>
-            <div class="degree-meta">
-              <span><i class="fa-solid fa-building-columns"></i> UNIVERSIDAD TECNOLÓGICA DEL CENTRO</span>
-              <span><i class="fa-solid fa-calendar"></i> 2026</span>
-            </div>
-            <p style="color: var(--text-secondary); font-size: 0.95rem;">
-              Especialización en sistemas de información, bases de datos, desarrollo web y optimización de
-              infraestructura informática.
-            </p>
-          </div>
-
-          <div class="degree-card" style="border-left-color: var(--accent-violet); margin-top: 20px;">
-            <div class="degree-title">Técnico Superior en Informática</div>
-            <div class="degree-meta" style="color: var(--accent-violet);">
-              <span><i class="fa-solid fa-certificate"></i> Graduación TSU</span>
-              <span><i class="fa-solid fa-calendar"></i> Diciembre 2024</span>
-            </div>
-            <p style="color: var(--text-secondary); font-size: 0.95rem;">
-              Culminado con <strong>promedio destacado</strong> en el área de estudio.
-            </p>
-          </div>
-
-          <div class="degree-card" style="border-left-color: var(--text-muted); margin-top: 20px;">
-            <div class="degree-title">Bachiller en Ciencias</div>
-            <div class="degree-meta" style="color: var(--text-muted);">
-              <span><i class="fa-solid fa-school"></i> UNIDAD EDUCATIVA COLEGIO EL TRIGAL</span>
-              <span><i class="fa-solid fa-calendar"></i> 2021</span>
-            </div>
-          </div>
-        </div>
-
-        <div class="glass-card" id="projects-degrees">
-          <h3><i class="fa-solid fa-award text-gradient" style="margin-right: 10px;"></i> Trabajos &amp; Asignaciones
-            Especiales de Grado</h3>
-
-          <!-- Asignación Especial de Grado: SISPRO -->
-          <div class="degree-card" style="border-left-color: var(--accent-cyan); margin-top: 20px;">
-            <span class="hero-pill" style="margin-bottom: 12px; padding: 4px 12px; font-size: 0.8rem;">
-              <i class="fa-solid fa-building"></i> Papeles Venezolanos, C.A.
-            </span>
-            <div class="degree-title" style="font-size: 1.15rem; margin-top: 6px;">
-              Asignación Especial de Grado: Sistema SISPRO
-            </div>
-            <h4 style="font-size: 1rem; font-weight: 600; color: var(--text-primary); margin: 8px 0; line-height: 1.4;">
-              Implementación del Sistema SISPRO en las Áreas Productivas para la Mejora y Automatización de Procesos en
-              la Empresa Papeles Venezolanos, C.A.
-            </h4>
-            <p style="color: var(--text-secondary); margin-bottom: 14px; font-size: 0.9rem;">
-              Proyecto industrial de alto impacto orientado al diagnóstico, digitalización y automatización de la
-              recolección de datos y monitoreo operacional en plantas productivas.
-            </p>
-            <div class="sispro-tags">
-              <span class="tag-pill"><i class="fa-solid fa-gears"></i> Automatización</span>
-              <span class="tag-pill"><i class="fa-solid fa-chart-line"></i> Mejora Continua</span>
-              <span class="tag-pill"><i class="fa-solid fa-code"></i> Desarrollo Web</span>
-              <span class="tag-pill"><i class="fa-solid fa-database"></i> Gestión TI</span>
-            </div>
-          </div>
-
-          <!-- Trabajo Especial de Grado: Iglesia Cristo el Redentor -->
-          <div class="degree-card" style="border-left-color: var(--accent-violet); margin-top: 24px;">
-            <span class="hero-pill"
-              style="background: rgba(139, 92, 246, 0.12); color: #a78bfa; border-color: rgba(139, 92, 246, 0.3); margin-bottom: 12px; padding: 4px 12px; font-size: 0.8rem;">
-              <i class="fa-solid fa-church"></i> I.C.E. Cristo el Redentor
-            </span>
-            <div class="degree-title" style="font-size: 1.15rem; margin-top: 6px; color: var(--accent-violet);">
-              Trabajo Especial de Grado
-            </div>
-            <h4 style="font-size: 1rem; font-weight: 600; color: var(--text-primary); margin: 8px 0; line-height: 1.4;">
-              Propuesta de una Aplicación Web utilizando Plataformas Digitales para el Mejoramiento de los Procesos
-              Internos de la Iglesia Cristiana Evangélica Cristo el Redentor
-            </h4>
-            <p style="color: var(--text-secondary); margin-bottom: 14px; font-size: 0.9rem;">
-              Diseño y propuesta tecnológica de una solución web integral orientada a la digitalización, centralización
-              de información y optimización continua de la gestión organizativa.
-            </p>
-            <div class="sispro-tags">
-              <span class="tag-pill"><i class="fa-solid fa-laptop-code"></i> Aplicación Web</span>
-              <span class="tag-pill"><i class="fa-solid fa-cloud"></i> Plataformas Digitales</span>
-              <span class="tag-pill"><i class="fa-solid fa-sitemap"></i> Procesos Internos</span>
-              <span class="tag-pill"><i class="fa-solid fa-arrows-spin"></i> Transformación Digital</span>
-            </div>
-          </div>
-
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- Interactive Timeline Section -->
-  <section id="timeline">
-    <div class="container">
-      <div style="text-align: center; margin-bottom: 40px;">
+    <!-- About & Education Section -->
+    <section id="about">
+      <div class="container">
         <span class="section-tag">
-          <i class="fa-solid fa-clock-rotate-left"></i> Evolución Profesional &amp; Institucional
+          <i class="fa-solid fa-user-gear" aria-hidden="true"></i> Perfil Académico &amp; Profesional
         </span>
-        <h2 class="section-title">Trayectoria &amp; Experiencia</h2>
-        <p class="section-subtitle" style="margin: 0 auto;">
-          Navega entre mi experiencia laboral en empresas y mi trayectoria de liderazgo en Vida UNITEC.
+        <h2 class="section-title">Formación Académica &amp; Investigación</h2>
+        <p class="section-subtitle">
+          Miembro activo del Equipo de Proyectos Vida UNITEC dentro de la Línea de Investigación de Capital Humano,
+          desempeñando roles desde Estudiante hasta Coordinador General.
         </p>
-      </div>
 
-      <div class="timeline-controls">
-        <button class="tab-btn active" id="tab-work" data-target="work">
-          <i class="fa-solid fa-briefcase"></i> Experiencia Laboral
-        </button>
-        <button class="tab-btn" id="tab-unitec" data-target="unitec">
-          <i class="fa-solid fa-sitemap"></i> Línea de Tiempo Vida UNITEC
-        </button>
-      </div>
+        <div class="about-grid">
+          <div class="glass-card">
+            <h3 class="card-heading">
+              <i class="fa-solid fa-graduation-cap text-gradient" aria-hidden="true"></i> Estudios Universitarios
+            </h3>
 
-      <!-- Container for Work Experience -->
-      <div class="timeline-wrapper" id="timeline-work-content">
-
-        <div class="timeline-item">
-          <div class="timeline-node"></div>
-          <div class="timeline-date">2025 - 2026</div>
-          <div class="glass-card timeline-card">
-            <span class="hero-pill" style="margin-bottom: 10px;">Papeles Venezolanos C.A.</span>
-            <h3>Pasante de TI</h3>
-            <p style="color: var(--text-secondary); margin: 10px 0; font-size: 0.95rem;">
-              Desarrollo de proyectos en el departamento de TI para la implementación de nuevos sistemas informáticos y
-              herramientas avanzadas de gestión empresarial.
-            </p>
-            <ul style="color: var(--text-secondary); padding-left: 20px; font-size: 0.9rem;">
-              <li>Seguimiento integral de proyectos de software</li>
-              <li>Programación y desarrollo de aplicaciones</li>
-              <li>Implementación y soporte de herramientas de ofimática</li>
-              <li>Automatización de procesos productivos</li>
-            </ul>
-          </div>
-        </div>
-
-        <div class="timeline-item">
-          <div class="timeline-node"></div>
-          <div class="timeline-date">2023 - 2026</div>
-          <div class="glass-card timeline-card">
-            <span class="hero-pill"
-              style="background: rgba(6, 182, 212, 0.12); color: #06b6d4; margin-bottom: 10px;">UNITEC</span>
-            <h3>Preparador y Coordinador</h3>
-            <p style="color: var(--text-secondary); margin: 10px 0; font-size: 0.95rem;">
-              Creación de proyectos, coordinación de eventos académi-empresariales e impartición de herramientas
-              metodológicas a estudiantes de 1er a 3er trimestre.
-            </p>
-            <ul style="color: var(--text-secondary); padding-left: 20px; font-size: 0.9rem;">
-              <li>Gestión y coordinación de proyectos estudiantiles</li>
-              <li>Organización de eventos académicos masivos</li>
-              <li>Desarrollo de emprendimientos y tutorías</li>
-            </ul>
-          </div>
-        </div>
-
-      </div>
-
-      <!-- Container for Vida UNITEC Timeline -->
-      <div class="timeline-wrapper" id="timeline-unitec-content" style="display: none;">
-
-        <div class="timeline-item">
-          <div class="timeline-node" style="border-color: var(--accent-violet);"></div>
-          <div class="timeline-date">2025 - 2026</div>
-          <div class="glass-card timeline-card">
-            <span class="hero-pill"
-              style="background: rgba(139, 92, 246, 0.15); color: #a78bfa; margin-bottom: 10px;">Vida UNITEC</span>
-            <h3>Coordinador General</h3>
-            <p style="color: var(--text-secondary); font-size: 0.95rem;">
-              Máxima responsabilidad directiva en el Equipo de Proyectos Vida UNITEC. Dirección estratégica de equipos
-              multidisciplinarios en la Línea de Investigación de Capital Humano.
-            </p>
-          </div>
-        </div>
-
-        <div class="timeline-item">
-          <div class="timeline-node" style="border-color: var(--accent-cyan);"></div>
-          <div class="timeline-date">2023 - 2024</div>
-          <div class="glass-card timeline-card">
-            <span class="hero-pill" style="margin-bottom: 10px;">Vida UNITEC</span>
-            <h3>Líder de Capital Humano y Gestión Financiera</h3>
-            <p style="color: var(--text-secondary); font-size: 0.95rem;">
-              Liderazgo del staff organizativo, administración de presupuestos, reclutamiento de talentos y gestión de
-              alianzas institucionales.
-            </p>
-          </div>
-        </div>
-
-        <div class="timeline-item">
-          <div class="timeline-node"></div>
-          <div class="timeline-date">2023 - 2023</div>
-          <div class="glass-card timeline-card">
-            <span class="hero-pill" style="margin-bottom: 10px;">Vida UNITEC</span>
-            <h3>Preparador de Proyectos</h3>
-            <p style="color: var(--text-secondary); font-size: 0.95rem;">
-              Capacitación directa a nuevos miembros en metodología de investigación, desarrollo de emprendimientos y
-              estructuración de proyectos de tecnología.
-            </p>
-          </div>
-        </div>
-
-        <div class="timeline-item">
-          <div class="timeline-node"></div>
-          <div class="timeline-date">2022 - 2023</div>
-          <div class="glass-card timeline-card">
-            <span class="hero-pill" style="margin-bottom: 10px;">Vida UNITEC</span>
-            <h3>Estudiante de Vida UNITEC</h3>
-            <p style="color: var(--text-secondary); font-size: 0.95rem;">
-              Incorporación inicial a la Línea de Investigación de Capital Humano, participando en talleres de formación
-              inicial y células de investigación.
-            </p>
-          </div>
-        </div>
-
-      </div>
-    </div>
-  </section>
-
-  <!-- Skills, Tools & Achievements Section -->
-  <section id="skills">
-    <div class="container">
-      <span class="section-tag">
-        <i class="fa-solid fa-sliders"></i> Competencias &amp; Herramientas
-      </span>
-      <h2 class="section-title">Habilidades &amp; Logros Destacados</h2>
-      <p class="section-subtitle">
-        Dominios técnicos, herramientas digitales y fortalezas de gestión orientadas a resultados.
-      </p>
-
-      <!-- Skill Categories Filter -->
-      <div class="skills-filter">
-        <button class="filter-btn active" data-filter="all">Todos</button>
-        <button class="filter-btn" data-filter="tools">Herramientas</button>
-        <button class="filter-btn" data-filter="skills">Habilidades Clave</button>
-        <button class="filter-btn" data-filter="achievements">Logros</button>
-      </div>
-
-      <!-- Tools Grid -->
-      <div class="tools-grid">
-
-        <div class="glass-card tool-card" data-category="tools">
-          <div class="tool-icon"><i class="fa-solid fa-code"></i></div>
-          <div class="tool-info">
-            <div class="tool-name">Visual Studio</div>
-            <div class="rating-dots">
-              <span class="dot active"></span>
-              <span class="dot active"></span>
-              <span class="dot active"></span>
-              <span class="dot active"></span>
-              <span class="dot active"></span>
+            <div class="degree-card">
+              <div class="degree-title">Ingeniería en Información</div>
+              <div class="degree-meta">
+                <span><i class="fa-solid fa-building-columns" aria-hidden="true"></i> UNIVERSIDAD TECNOLÓGICA DEL CENTRO</span>
+                <span><i class="fa-solid fa-calendar" aria-hidden="true"></i> 2026</span>
+              </div>
+              <p class="card-copy">
+                Especialización en sistemas de información, bases de datos, desarrollo web y optimización de
+                infraestructura informática.
+              </p>
             </div>
-          </div>
-        </div>
 
-        <div class="glass-card tool-card" data-category="tools">
-          <div class="tool-icon"><i class="fa-solid fa-rocket"></i></div>
-          <div class="tool-info">
-            <div class="tool-name">Antigravity</div>
-            <div class="rating-dots">
-              <span class="dot active"></span>
-              <span class="dot active"></span>
-              <span class="dot active"></span>
-              <span class="dot active"></span>
-              <span class="dot active"></span>
+            <div class="degree-card degree-card--violet">
+              <div class="degree-title">Técnico Superior en Informática</div>
+              <div class="degree-meta degree-meta--violet">
+                <span><i class="fa-solid fa-certificate" aria-hidden="true"></i> Graduación TSU</span>
+                <span><i class="fa-solid fa-calendar" aria-hidden="true"></i> Diciembre 2024</span>
+              </div>
+              <p class="card-copy">
+                Culminado con <strong>promedio destacado</strong> en el área de estudio.
+              </p>
             </div>
-          </div>
-        </div>
 
-        <div class="glass-card tool-card" data-category="tools">
-          <div class="tool-icon"><i class="fa-solid fa-file-excel"></i></div>
-          <div class="tool-info">
-            <div class="tool-name">Suite de Office</div>
-            <div class="rating-dots">
-              <span class="dot active"></span>
-              <span class="dot active"></span>
-              <span class="dot active"></span>
-              <span class="dot active"></span>
-              <span class="dot active"></span>
-            </div>
-          </div>
-        </div>
-
-        <div class="glass-card tool-card" data-category="tools">
-          <div class="tool-icon"><i class="fa-solid fa-palette"></i></div>
-          <div class="tool-info">
-            <div class="tool-name">Canva</div>
-            <div class="rating-dots">
-              <span class="dot active"></span>
-              <span class="dot active"></span>
-              <span class="dot active"></span>
-              <span class="dot active"></span>
-              <span class="dot active"></span>
-            </div>
-          </div>
-        </div>
-
-        <!-- Habilidades Clave -->
-        <div class="glass-card tool-card" data-category="skills">
-          <div class="tool-icon" style="color: var(--accent-violet); background: rgba(139, 92, 246, 0.1);"><i
-              class="fa-solid fa-users-gear"></i></div>
-          <div class="tool-info">
-            <div class="tool-name">Liderazgo de Equipos</div>
-            <p style="font-size: 0.8rem; color: var(--text-secondary);">Coordinación de alto rendimiento</p>
-          </div>
-        </div>
-
-        <div class="glass-card tool-card" data-category="skills">
-          <div class="tool-icon" style="color: var(--accent-violet); background: rgba(139, 92, 246, 0.1);"><i
-              class="fa-solid fa-chart-pie"></i></div>
-          <div class="tool-info">
-            <div class="tool-name">Pensamiento Analítico</div>
-            <p style="font-size: 0.8rem; color: var(--text-secondary);">Resolución de problemas TI</p>
-          </div>
-        </div>
-
-        <div class="glass-card tool-card" data-category="skills">
-          <div class="tool-icon" style="color: var(--accent-violet); background: rgba(139, 92, 246, 0.1);"><i
-              class="fa-solid fa-list-check"></i></div>
-          <div class="tool-info">
-            <div class="tool-name">Recopilación de Requerimientos</div>
-            <p style="font-size: 0.8rem; color: var(--text-secondary);">Análisis de sistemas</p>
-          </div>
-        </div>
-
-        <div class="glass-card tool-card" data-category="skills">
-          <div class="tool-icon" style="color: var(--accent-violet); background: rgba(139, 92, 246, 0.1);"><i
-              class="fa-solid fa-lightbulb"></i></div>
-          <div class="tool-info">
-            <div class="tool-name">Desarrollo de Emprendimientos</div>
-            <p style="font-size: 0.8rem; color: var(--text-secondary);">Gestión metodológica</p>
-          </div>
-        </div>
-
-        <div class="glass-card tool-card" data-category="skills">
-          <div class="tool-icon" style="color: var(--accent-cyan); background: rgba(6, 182, 212, 0.1);"><i
-              class="fa-solid fa-language"></i></div>
-          <div class="tool-info">
-            <div class="tool-name">Inglés</div>
-            <p style="font-size: 0.8rem; color: var(--text-secondary);">Competencia Lingüística</p>
-          </div>
-        </div>
-
-        <!-- Logros -->
-        <div class="glass-card tool-card" data-category="achievements">
-          <div class="tool-icon" style="color: var(--accent-amber); background: rgba(245, 158, 11, 0.1);"><i
-              class="fa-solid fa-trophy"></i></div>
-          <div class="tool-info">
-            <div class="tool-name">Promedio Destacado</div>
-            <p style="font-size: 0.8rem; color: var(--text-secondary);">Área de Ingeniería en Información</p>
-          </div>
-        </div>
-
-        <div class="glass-card tool-card" data-category="achievements">
-          <div class="tool-icon" style="color: var(--accent-amber); background: rgba(245, 158, 11, 0.1);"><i
-              class="fa-solid fa-globe"></i></div>
-          <div class="tool-info">
-            <div class="tool-name">Implementación de Páginas Web</div>
-            <p style="font-size: 0.8rem; color: var(--text-secondary);">Diseño HTML y herramientas</p>
-          </div>
-        </div>
-
-        <div class="glass-card tool-card" data-category="achievements">
-          <div class="tool-icon" style="color: var(--accent-amber); background: rgba(245, 158, 11, 0.1);"><i
-              class="fa-solid fa-building-user"></i></div>
-          <div class="tool-info">
-            <div class="tool-name">Eventos con Empresas</div>
-            <p style="font-size: 0.8rem; color: var(--text-secondary);">Participación y conexión corporativa</p>
-          </div>
-        </div>
-
-      </div>
-    </div>
-  </section>
-
-  <!-- Courses Section -->
-  <section id="courses">
-    <div class="container">
-      <span class="section-tag">
-        <i class="fa-solid fa-certificate"></i> Formación Continua
-      </span>
-      <h2 class="section-title">Cursos Relevantes &amp; Certificaciones</h2>
-      <p class="section-subtitle">
-        Certificaciones en inteligencia artificial, análisis de datos, programación y servicios en la nube.
-      </p>
-
-      <div class="courses-filter">
-        <button class="filter-btn active" data-filter="all">Todos</button>
-        <button class="filter-btn" data-filter="daxus">Daxus LATAM</button>
-        <button class="filter-btn" data-filter="aws">AWS Skill Builder</button>
-        <button class="filter-btn" data-filter="empowerdata">Empowerdata LATAM</button>
-        <button class="filter-btn" data-filter="zakidata">ZAKIDATA</button>
-        <button class="filter-btn" data-filter="linkedin">LinkedIn Learning</button>
-        <button class="filter-btn" data-filter="nasba">NASBA</button>
-      </div>
-
-      <div class="courses-grid">
-        <div class="glass-card course-card" data-institution="daxus">
-          <div class="course-icon"><i class="fa-brands fa-python"></i></div>
-          <div style="flex: 1;">
-            <div class="course-title">Curso de Python</div>
-            <div class="course-provider"><i class="fa-solid fa-globe"></i> Daxus LATAM</div>
-            <button class="btn btn-secondary view-cert-btn" data-cert="Certificaciones/Curso Python.pdf"
-              data-aspect-ratio="1.415"
-              data-title="Certificado: Curso de Python (Daxus LATAM)"
-              style="margin-top: 12px; padding: 6px 14px; font-size: 0.85rem;">
-              <i class="fa-solid fa-file-pdf text-gradient"></i> Ver Certificado
-            </button>
-          </div>
-        </div>
-
-        <div class="glass-card course-card" data-institution="empowerdata">
-          <div class="course-icon" style="color: #10b981; background: rgba(16, 185, 129, 0.1);"><i
-              class="fa-solid fa-table"></i></div>
-          <div style="flex: 1;">
-            <div class="course-title">Curso de Excel</div>
-            <div class="course-provider"><i class="fa-solid fa-globe"></i> Empowerdata LATAM</div>
-            <button class="btn btn-secondary view-cert-btn" data-cert="Certificaciones/Curso Excel.pdf"
-              data-aspect-ratio="1.415"
-              data-title="Certificado: Curso de Excel (Empowerdata LATAM)"
-              style="margin-top: 12px; padding: 6px 14px; font-size: 0.85rem;">
-              <i class="fa-solid fa-file-pdf text-gradient"></i> Ver Certificado
-            </button>
-          </div>
-        </div>
-
-        <div class="glass-card course-card" data-institution="zakidata">
-          <div class="course-icon" style="color: #f59e0b; background: rgba(245, 158, 11, 0.1);"><i
-              class="fa-solid fa-chart-column"></i></div>
-          <div style="flex: 1;">
-            <div class="course-title">Curso de Power BI</div>
-            <div class="course-provider"><i class="fa-solid fa-globe"></i> ZAKIDATA</div>
-            <button class="btn btn-secondary view-cert-btn" data-cert="Certificaciones/Curso PowerBi.pdf"
-              data-aspect-ratio="1.415"
-              data-title="Certificado: Curso de Power BI (ZAKIDATA)"
-              style="margin-top: 12px; padding: 6px 14px; font-size: 0.85rem;">
-              <i class="fa-solid fa-file-pdf text-gradient"></i> Ver Certificado
-            </button>
-          </div>
-        </div>
-
-        <div class="glass-card course-card" data-institution="daxus">
-          <div class="course-icon" style="color: #8b5cf6; background: rgba(139, 92, 246, 0.1);"><i
-              class="fa-solid fa-brain"></i></div>
-          <div style="flex: 1;">
-            <div class="course-title">Curso de Inteligencia Artificial</div>
-            <div class="course-provider"><i class="fa-solid fa-robot"></i> Daxus LATAM</div>
-            <button class="btn btn-secondary view-cert-btn" data-cert="Certificaciones/Curso IA.pdf"
-              data-aspect-ratio="1.415"
-              data-title="Certificado: Curso de Inteligencia Artificial (Daxus LATAM)"
-              style="margin-top: 12px; padding: 6px 14px; font-size: 0.85rem;">
-              <i class="fa-solid fa-file-pdf text-gradient"></i> Ver Certificado
-            </button>
-          </div>
-        </div>
-
-        <div class="glass-card course-card" data-institution="daxus">
-          <div class="course-icon" style="color: #8b5cf6; background: rgba(139, 92, 246, 0.1);"><i
-              class="fa-solid fa-robot"></i></div>
-          <div style="flex: 1;">
-            <div class="course-title">Agentes de IA</div>
-            <div class="course-provider"><i class="fa-solid fa-globe"></i> Daxus LATAM</div>
-            <button class="btn btn-secondary view-cert-btn" data-aspect-ratio="1.415"
-              data-cert="Certificaciones/Agentes de IA (Daxus LATAM).pdf"
-              data-title="Certificado: Agentes de IA (Daxus LATAM)"
-              style="margin-top: 12px; padding: 6px 14px; font-size: 0.85rem;">
-              <i class="fa-solid fa-file-pdf text-gradient"></i> Ver Certificado
-            </button>
-          </div>
-        </div>
-
-        <div class="glass-card course-card" data-institution="aws">
-          <div class="course-icon" style="color: #f59e0b; background: rgba(245, 158, 11, 0.1);"><i
-              class="fa-brands fa-aws"></i></div>
-          <div style="flex: 1;">
-            <div class="course-title">AWS Cloud Practitioner Essentials</div>
-            <div class="course-provider"><i class="fa-solid fa-cloud"></i> AWS Skill Builder</div>
-            <button class="btn btn-secondary view-cert-btn" data-aspect-ratio="1.415"
-              data-cert="Certificaciones/AWS Cloud Practitioner Essentials (AWS Skill Builder).pdf"
-              data-title="Certificado: AWS Cloud Practitioner Essentials (AWS Skill Builder)"
-              style="margin-top: 12px; padding: 6px 14px; font-size: 0.85rem;">
-              <i class="fa-solid fa-file-pdf text-gradient"></i> Ver Certificado
-            </button>
-          </div>
-        </div>
-
-        <div class="glass-card course-card" data-institution="linkedin">
-          <div class="course-icon" style="color: #0a66c2; background: rgba(10, 102, 194, 0.1);"><i
-              class="fa-brands fa-linkedin"></i></div>
-          <div style="flex: 1;">
-            <div class="course-title">What is Generative AI</div>
-            <div class="course-provider"><i class="fa-brands fa-linkedin"></i> LinkedIn Learning</div>
-            <button class="btn btn-secondary view-cert-btn" data-aspect-ratio="1.294"
-              data-cert="Certificaciones/What is Generative AI (LinkedIn Learning).pdf"
-              data-title="Certificado: What is Generative AI (LinkedIn Learning)"
-              style="margin-top: 12px; padding: 6px 14px; font-size: 0.85rem;">
-              <i class="fa-solid fa-file-pdf text-gradient"></i> Ver Certificado
-            </button>
-          </div>
-        </div>
-
-        <div class="glass-card course-card" data-institution="nasba">
-          <div class="course-icon" style="color: #06b6d4; background: rgba(6, 182, 212, 0.1);"><i
-              class="fa-solid fa-award"></i></div>
-          <div style="flex: 1;">
-            <div class="course-title">What is Generative AI (NASBA)</div>
-            <div class="course-provider"><i class="fa-solid fa-graduation-cap"></i> National Association of State Boards of Accountancy</div>
-            <button class="btn btn-secondary view-cert-btn" data-aspect-ratio="1.294"
-              data-cert="Certificaciones/What is Generative AI (National Association of State Boards of Accountancy - NASBA).pdf"
-              data-title="Certificado: What is Generative AI (NASBA)"
-              style="margin-top: 12px; padding: 6px 14px; font-size: 0.85rem;">
-              <i class="fa-solid fa-file-pdf text-gradient"></i> Ver Certificado
-            </button>
-          </div>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- Contact & Socials Section -->
-  <section id="contact">
-    <div class="container">
-      <span class="section-tag">
-        <i class="fa-solid fa-paper-plane"></i> Contacto Directo
-      </span>
-      <h2 class="section-title">¿Hablamos de tu próximo proyecto?</h2>
-      <p class="section-subtitle">
-        Estoy disponible para oportunidades laborales, consultorías de automatización de procesos TI y coordinación de
-        proyectos.
-      </p>
-
-      <div class="contact-grid">
-        <div>
-          <div class="contact-card-item" id="copy-email-btn" style="cursor: pointer;"
-            title="Haz clic para copiar el email">
-            <div class="contact-icon"><i class="fa-solid fa-envelope"></i></div>
-            <div>
-              <h4 style="font-size: 0.9rem; color: var(--text-secondary);">Correo Electrónico</h4>
-              <p style="font-weight: 700; color: var(--text-primary);">LUISMANUEL1402@GMAIL.COM</p>
-            </div>
-            <i class="fa-regular fa-copy" style="margin-left: auto; color: var(--accent-cyan);"></i>
-          </div>
-
-          <div class="contact-card-item" id="copy-phone-btn" style="cursor: pointer;"
-            title="Haz clic para copiar el teléfono">
-            <div class="contact-icon"><i class="fa-solid fa-phone"></i></div>
-            <div>
-              <h4 style="font-size: 0.9rem; color: var(--text-secondary);">Teléfono / WhatsApp</h4>
-              <p style="font-weight: 700; color: var(--text-primary);">(+58) 424-4598847</p>
-            </div>
-            <i class="fa-regular fa-copy" style="margin-left: auto; color: var(--accent-cyan);"></i>
-          </div>
-
-          <div class="contact-card-item">
-            <div class="contact-icon"><i class="fa-solid fa-location-dot"></i></div>
-            <div>
-              <h4 style="font-size: 0.9rem; color: var(--text-secondary);">Ubicación</h4>
-              <p style="font-weight: 700; color: var(--text-primary);">Valencia, Estado Carabobo, Venezuela</p>
+            <div class="degree-card degree-card--neutral">
+              <div class="degree-title">Bachiller en Ciencias</div>
+              <div class="degree-meta degree-meta--neutral">
+                <span><i class="fa-solid fa-school" aria-hidden="true"></i> UNIDAD EDUCATIVA COLEGIO EL TRIGAL</span>
+                <span><i class="fa-solid fa-calendar" aria-hidden="true"></i> 2021</span>
+              </div>
             </div>
           </div>
 
-          <!-- Social Links -->
-          <div style="display: flex; gap: 16px; margin-top: 24px;">
-            <a href="https://linkedin.com/in/LuisManuelGarciaRivero" target="_blank" class="btn btn-secondary btn-icon"
-              title="LinkedIn">
-              <i class="fa-brands fa-linkedin-in"></i>
-            </a>
-            <a href="https://github.com/LuismanuelGR" target="_blank" class="btn btn-secondary btn-icon" title="GitHub">
-              <i class="fa-brands fa-github"></i>
-            </a>
-            <a href="https://instagram.com/LUISMANUELGARCIARIVERO" target="_blank" class="btn btn-secondary btn-icon"
-              title="Instagram">
-              <i class="fa-brands fa-instagram"></i>
-            </a>
+          <div class="glass-card" id="projects-degrees">
+            <h3 class="card-heading">
+              <i class="fa-solid fa-award text-gradient" aria-hidden="true"></i> Trabajos &amp; Asignaciones
+              Especiales de Grado
+            </h3>
+
+            <!-- Asignación Especial de Grado: SISPRO -->
+            <div class="degree-card degree-card--cyan">
+              <span class="hero-pill hero-pill--cyan hero-pill--compact">
+                <i class="fa-solid fa-building" aria-hidden="true"></i> Papeles Venezolanos, C.A.
+              </span>
+              <div class="degree-title degree-title--compact">
+                Asignación Especial de Grado: Sistema SISPRO
+              </div>
+              <h4 class="degree-subtitle">
+                Implementación del Sistema SISPRO en las Áreas Productivas para la Mejora y Automatización de Procesos en
+                la Empresa Papeles Venezolanos, C.A.
+              </h4>
+              <p class="card-copy card-copy--sm">
+                Proyecto industrial de alto impacto orientado al diagnóstico, digitalización y automatización de la
+                recolección de datos y monitoreo operacional en plantas productivas.
+              </p>
+              <div class="sispro-tags">
+                <span class="tag-pill"><i class="fa-solid fa-gears" aria-hidden="true"></i> Automatización</span>
+                <span class="tag-pill"><i class="fa-solid fa-chart-line" aria-hidden="true"></i> Mejora Continua</span>
+                <span class="tag-pill"><i class="fa-solid fa-code" aria-hidden="true"></i> Desarrollo Web</span>
+                <span class="tag-pill"><i class="fa-solid fa-database" aria-hidden="true"></i> Gestión TI</span>
+              </div>
+            </div>
+
+            <!-- Trabajo Especial de Grado: Iglesia Cristo el Redentor -->
+            <div class="degree-card degree-card--violet">
+              <span class="hero-pill hero-pill--violet hero-pill--compact">
+                <i class="fa-solid fa-church" aria-hidden="true"></i> I.C.E. Cristo el Redentor
+              </span>
+              <div class="degree-title degree-title--compact degree-title--violet">
+                Trabajo Especial de Grado
+              </div>
+              <h4 class="degree-subtitle">
+                Propuesta de una Aplicación Web utilizando Plataformas Digitales para el Mejoramiento de los Procesos
+                Internos de la Iglesia Cristiana Evangélica Cristo el Redentor
+              </h4>
+              <p class="card-copy card-copy--sm">
+                Diseño y propuesta tecnológica de una solución web integral orientada a la digitalización, centralización
+                de información y optimización continua de la gestión organizativa.
+              </p>
+              <div class="sispro-tags">
+                <span class="tag-pill"><i class="fa-solid fa-laptop-code" aria-hidden="true"></i> Aplicación Web</span>
+                <span class="tag-pill"><i class="fa-solid fa-cloud" aria-hidden="true"></i> Plataformas Digitales</span>
+                <span class="tag-pill"><i class="fa-solid fa-sitemap" aria-hidden="true"></i> Procesos Internos</span>
+                <span class="tag-pill"><i class="fa-solid fa-arrows-spin" aria-hidden="true"></i> Transformación Digital</span>
+              </div>
+              <div class="degree-actions">
+                <a href="https://iglesys.primeweb-ve.com/" target="_blank" rel="noopener noreferrer"
+                  class="btn btn-secondary btn-sm">
+                  <i class="fa-solid fa-arrow-up-right-from-square" aria-hidden="true"></i> Visitar Plataforma (IgleSys)
+                </a>
+              </div>
+            </div>
+
           </div>
         </div>
+      </div>
+    </section>
 
-        <!-- Interactive Contact Form -->
-        <form class="glass-card" id="contact-form" action="https://formsubmit.co/luismanuel1402@gmail.com"
-          method="POST">
-          <h3 style="margin-bottom: 20px;"><i class="fa-solid fa-comment-dots text-gradient"
-              style="margin-right: 10px;"></i> Enviar Mensaje Directo</h3>
+    <!-- Interactive Timeline Section -->
+    <section id="timeline">
+      <div class="container">
+        <div class="section-header-center">
+          <span class="section-tag">
+            <i class="fa-solid fa-clock-rotate-left" aria-hidden="true"></i> Evolución Profesional &amp; Institucional
+          </span>
+          <h2 class="section-title">Trayectoria &amp; Experiencia</h2>
+          <p class="section-subtitle section-subtitle--center">
+            Navega entre mi experiencia laboral en empresas y mi trayectoria de liderazgo en Vida UNITEC.
+          </p>
+        </div>
 
-          <!-- FormSubmit Configuration -->
-          <input type="hidden" name="_subject" value="Nuevo Mensaje de Contacto desde Portafolio Web - Luis Manuel">
-          <input type="hidden" name="_captcha" value="false">
-          <input type="hidden" name="_template" value="table">
-
-          <div class="form-group">
-            <label class="form-label" for="form-name">Nombre Completo</label>
-            <input type="text" id="form-name" name="Nombre" class="form-input" placeholder="Tu nombre o empresa"
-              required>
-          </div>
-
-          <div class="form-group">
-            <label class="form-label" for="form-email">Correo Electrónico</label>
-            <input type="email" id="form-email" name="Email" class="form-input" placeholder="tu@correo.com" required>
-          </div>
-
-          <div class="form-group">
-            <label class="form-label" for="form-message">Mensaje</label>
-            <textarea id="form-message" name="Mensaje" class="form-textarea" rows="4"
-              placeholder="Escribe aquí tu mensaje o propuesta de proyecto..." required></textarea>
-          </div>
-
-          <button type="submit" class="btn btn-primary" style="width: 100%;">
-            <i class="fa-solid fa-paper-plane"></i> Enviar Mensaje
+        <div class="timeline-controls" role="tablist" aria-label="Filtrar trayectoria">
+          <button type="button" class="tab-btn active" id="tab-work" role="tab" aria-selected="true"
+            aria-controls="timeline-work-content" data-target="work">
+            <i class="fa-solid fa-briefcase" aria-hidden="true"></i> Experiencia Laboral
           </button>
-        </form>
+          <button type="button" class="tab-btn" id="tab-unitec" role="tab" aria-selected="false"
+            aria-controls="timeline-unitec-content" data-target="unitec">
+            <i class="fa-solid fa-sitemap" aria-hidden="true"></i> Línea de Tiempo Vida UNITEC
+          </button>
+        </div>
 
+        <!-- Container for Work Experience -->
+        <div class="timeline-wrapper" id="timeline-work-content" role="tabpanel" aria-labelledby="tab-work">
+
+          <div class="timeline-item">
+            <div class="timeline-node" aria-hidden="true"></div>
+            <div class="timeline-date">2025 - 2026</div>
+            <div class="glass-card timeline-card">
+              <span class="hero-pill hero-pill--violet hero-pill--compact">Papeles Venezolanos C.A.</span>
+              <h3>Pasante de TI</h3>
+              <p class="card-copy timeline-copy">
+                Desarrollo de proyectos en el departamento de TI para la implementación de nuevos sistemas informáticos y
+                herramientas avanzadas de gestión empresarial.
+              </p>
+              <ul class="timeline-list">
+                <li>Seguimiento integral de proyectos de software</li>
+                <li>Programación y desarrollo de aplicaciones</li>
+                <li>Implementación y soporte de herramientas de ofimática</li>
+                <li>Automatización de procesos productivos</li>
+              </ul>
+            </div>
+          </div>
+
+          <div class="timeline-item">
+            <div class="timeline-node" aria-hidden="true"></div>
+            <div class="timeline-date">2023 - 2026</div>
+            <div class="glass-card timeline-card">
+              <span class="hero-pill hero-pill--cyan hero-pill--compact">UNITEC</span>
+              <h3>Preparador y Coordinador</h3>
+              <p class="card-copy timeline-copy">
+                Creación de proyectos, coordinación de eventos académico-empresariales e impartición de herramientas
+                metodológicas a estudiantes de 1er a 3er trimestre.
+              </p>
+              <ul class="timeline-list">
+                <li>Gestión y coordinación de proyectos estudiantiles</li>
+                <li>Organización de eventos académicos masivos</li>
+                <li>Desarrollo de emprendimientos y tutorías</li>
+              </ul>
+            </div>
+          </div>
+
+        </div>
+
+        <!-- Container for Vida UNITEC Timeline -->
+        <div class="timeline-wrapper" id="timeline-unitec-content" role="tabpanel" aria-labelledby="tab-unitec"
+          hidden>
+
+          <div class="timeline-item">
+            <div class="timeline-node timeline-node--violet" aria-hidden="true"></div>
+            <div class="timeline-date">2025 - 2026</div>
+            <div class="glass-card timeline-card">
+              <span class="hero-pill hero-pill--violet hero-pill--compact">Vida UNITEC</span>
+              <h3>Coordinador General</h3>
+              <p class="card-copy timeline-copy">
+                Máxima responsabilidad directiva en el Equipo de Proyectos Vida UNITEC. Dirección estratégica de equipos
+                multidisciplinarios en la Línea de Investigación de Capital Humano.
+              </p>
+            </div>
+          </div>
+
+          <div class="timeline-item">
+            <div class="timeline-node timeline-node--cyan" aria-hidden="true"></div>
+            <div class="timeline-date">2023 - 2024</div>
+            <div class="glass-card timeline-card">
+              <span class="hero-pill hero-pill--cyan hero-pill--compact">Vida UNITEC</span>
+              <h3>Líder de Capital Humano y Gestión Financiera</h3>
+              <p class="card-copy timeline-copy">
+                Liderazgo del staff organizativo, administración de presupuestos, reclutamiento de talentos y gestión de
+                alianzas institucionales.
+              </p>
+            </div>
+          </div>
+
+          <div class="timeline-item">
+            <div class="timeline-node" aria-hidden="true"></div>
+            <div class="timeline-date">2023</div>
+            <div class="glass-card timeline-card">
+              <span class="hero-pill hero-pill--cyan hero-pill--compact">Vida UNITEC</span>
+              <h3>Preparador de Proyectos</h3>
+              <p class="card-copy timeline-copy">
+                Capacitación directa a nuevos miembros en metodología de investigación, desarrollo de emprendimientos y
+                estructuración de proyectos de tecnología.
+              </p>
+            </div>
+          </div>
+
+          <div class="timeline-item">
+            <div class="timeline-node" aria-hidden="true"></div>
+            <div class="timeline-date">2022 - 2023</div>
+            <div class="glass-card timeline-card">
+              <span class="hero-pill hero-pill--cyan hero-pill--compact">Vida UNITEC</span>
+              <h3>Estudiante de Vida UNITEC</h3>
+              <p class="card-copy timeline-copy">
+                Incorporación inicial a la Línea de Investigación de Capital Humano, participando en talleres de formación
+                inicial y células de investigación.
+              </p>
+            </div>
+          </div>
+
+        </div>
       </div>
-    </div>
-  </section>
+    </section>
+
+    <!-- Featured Projects Section (Case Studies) -->
+    <section id="projects">
+      <div class="container">
+        <span class="section-tag">
+          <i class="fa-solid fa-diagram-project" aria-hidden="true"></i> Casos de Estudio Técnicos
+        </span>
+        <h2 class="section-title">Proyectos Destacados</h2>
+        <p class="section-subtitle">
+          Proyecto público con código abierto y mención de participación en iniciativas privadas con repositorio clasificado.
+        </p>
+
+        <div class="projects-grid projects-grid--featured">
+
+          <!-- Project: Portafolio Interactivo -->
+          <article class="glass-card project-card">
+            <div class="project-header">
+              <span class="hero-pill hero-pill--cyan hero-pill--compact">
+                <i class="fa-solid fa-globe" aria-hidden="true"></i> luismanuelgr.github.io
+              </span>
+              <span class="project-kind">Web App Estática</span>
+              <h3 class="project-title">Portafolio Interactivo de Alto Rendimiento</h3>
+            </div>
+
+            <div class="project-case-study">
+              <div class="case-block">
+                <span class="case-label"><i class="fa-solid fa-triangle-exclamation" aria-hidden="true"></i> Problema</span>
+                <p>Presentar trayectoria, proyectos y certificaciones verificables en una interfaz rápida, accesible y consistente entre escritorio y móvil.</p>
+              </div>
+              <div class="case-block">
+                <span class="case-label case-label--solution"><i class="fa-solid fa-circle-check" aria-hidden="true"></i> Solución</span>
+                <p>Arquitectura web ligera desplegada en GitHub Pages con tema oscuro/claro persistente, filtros dinámicos sin saltos de layout, visor modal de PDFs y formulario directo.</p>
+              </div>
+            </div>
+
+            <div class="project-tech" aria-label="Tecnologías y herramientas utilizadas">
+              <span class="tag-pill">HTML5 Semántico</span>
+              <span class="tag-pill">CSS3 Responsive</span>
+              <span class="tag-pill">JavaScript Vanilla</span>
+              <span class="tag-pill">GitHub Pages</span>
+              <span class="tag-pill">SEO &amp; A11y</span>
+            </div>
+
+            <div class="project-links">
+              <a href="https://luismanuelgr.github.io/" target="_blank" rel="noopener noreferrer"
+                class="btn btn-primary btn-sm">
+                <i class="fa-solid fa-arrow-up-right-from-square" aria-hidden="true"></i> Demo en Vivo
+              </a>
+              <a href="https://github.com/LuismanuelGR/luismanuelgr.github.io" target="_blank" rel="noopener noreferrer"
+                class="btn btn-secondary btn-sm">
+                <i class="fa-brands fa-github" aria-hidden="true"></i> Código
+              </a>
+            </div>
+          </article>
+
+          <!-- Confidential Projects Participation Note -->
+          <aside class="glass-card confidential-card" aria-label="Participación en proyectos clasificados">
+            <div class="project-header">
+              <span class="hero-pill hero-pill--violet hero-pill--compact">
+                <i class="fa-solid fa-lock" aria-hidden="true"></i> Acceso Restringido
+              </span>
+              <h3 class="project-title">Participación en Proyectos Clasificados</h3>
+              <p class="card-copy card-copy--sm">
+                Por políticas de confidencialidad, el código fuente y los repositorios de los siguientes proyectos no se publican.
+              </p>
+            </div>
+
+            <div class="confidential-list">
+              <div class="confidential-item">
+                <div class="confidential-item-header">
+                  <h4>Sistema SISPRO</h4>
+                  <span class="confidential-badge">
+                    <i class="fa-solid fa-shield-halved" aria-hidden="true"></i> Repositorio clasificado
+                  </span>
+                </div>
+                <span class="confidential-org">Papeles Venezolanos, C.A.</span>
+                <p>Participación en la implementación y automatización de procesos en áreas productivas.</p>
+              </div>
+
+              <div class="confidential-item">
+                <div class="confidential-item-header">
+                  <h4>Aplicación Web de Gestión Interna (IgleSys)</h4>
+                  <span class="confidential-badge">
+                    <i class="fa-solid fa-shield-halved" aria-hidden="true"></i> Repositorio clasificado
+                  </span>
+                </div>
+                <span class="confidential-org">I.C.E. Cristo el Redentor</span>
+                <p>Participación en el diseño e implementación de la plataforma web para procesos internos.</p>
+                <div class="confidential-item-actions">
+                  <a href="https://iglesys.primeweb-ve.com/" target="_blank" rel="noopener noreferrer"
+                    class="btn btn-secondary btn-sm">
+                    <i class="fa-solid fa-arrow-up-right-from-square" aria-hidden="true"></i> Visitar Plataforma
+                  </a>
+                </div>
+              </div>
+            </div>
+
+            <div class="project-links">
+              <a href="#contact" class="btn btn-ghost btn-sm">
+                <i class="fa-solid fa-comments" aria-hidden="true"></i> Consultar Experiencia
+              </a>
+            </div>
+          </aside>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- Skills, Tools & Achievements Section -->
+    <section id="skills">
+      <div class="container">
+        <span class="section-tag">
+          <i class="fa-solid fa-sliders" aria-hidden="true"></i> Competencias &amp; Herramientas
+        </span>
+        <h2 class="section-title">Habilidades &amp; Logros Destacados</h2>
+        <p class="section-subtitle">
+          Dominios técnicos, herramientas digitales y fortalezas de gestión orientadas a resultados.
+        </p>
+
+        <!-- Skill Categories Filter -->
+        <div class="skills-filter" role="group" aria-label="Filtrar habilidades y logros">
+          <button type="button" class="filter-btn active" data-filter="all">Todos</button>
+          <button type="button" class="filter-btn" data-filter="tools">Herramientas</button>
+          <button type="button" class="filter-btn" data-filter="skills">Habilidades Clave</button>
+          <button type="button" class="filter-btn" data-filter="achievements">Logros</button>
+        </div>
+
+        <!-- Tools Grid -->
+        <div class="tools-grid">
+
+          <div class="glass-card tool-card" data-category="tools">
+            <div class="tool-icon"><i class="fa-solid fa-code" aria-hidden="true"></i></div>
+            <div class="tool-info">
+              <div class="tool-name">Visual Studio</div>
+              <div class="rating-dots" aria-label="Nivel 5 de 5">
+                <span class="dot active"></span>
+                <span class="dot active"></span>
+                <span class="dot active"></span>
+                <span class="dot active"></span>
+                <span class="dot active"></span>
+              </div>
+            </div>
+          </div>
+
+          <div class="glass-card tool-card" data-category="tools">
+            <div class="tool-icon"><i class="fa-solid fa-rocket" aria-hidden="true"></i></div>
+            <div class="tool-info">
+              <div class="tool-name">Antigravity</div>
+              <div class="rating-dots" aria-label="Nivel 5 de 5">
+                <span class="dot active"></span>
+                <span class="dot active"></span>
+                <span class="dot active"></span>
+                <span class="dot active"></span>
+                <span class="dot active"></span>
+              </div>
+            </div>
+          </div>
+
+          <div class="glass-card tool-card" data-category="tools">
+            <div class="tool-icon"><i class="fa-solid fa-file-excel" aria-hidden="true"></i></div>
+            <div class="tool-info">
+              <div class="tool-name">Suite de Office</div>
+              <div class="rating-dots" aria-label="Nivel 5 de 5">
+                <span class="dot active"></span>
+                <span class="dot active"></span>
+                <span class="dot active"></span>
+                <span class="dot active"></span>
+                <span class="dot active"></span>
+              </div>
+            </div>
+          </div>
+
+          <div class="glass-card tool-card" data-category="tools">
+            <div class="tool-icon"><i class="fa-solid fa-palette" aria-hidden="true"></i></div>
+            <div class="tool-info">
+              <div class="tool-name">Canva</div>
+              <div class="rating-dots" aria-label="Nivel 5 de 5">
+                <span class="dot active"></span>
+                <span class="dot active"></span>
+                <span class="dot active"></span>
+                <span class="dot active"></span>
+                <span class="dot active"></span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Habilidades Clave -->
+          <div class="glass-card tool-card" data-category="skills">
+            <div class="tool-icon tool-icon--violet"><i class="fa-solid fa-users-gear" aria-hidden="true"></i></div>
+            <div class="tool-info">
+              <div class="tool-name">Liderazgo de Equipos</div>
+              <p class="tool-desc">Coordinación de alto rendimiento</p>
+            </div>
+          </div>
+
+          <div class="glass-card tool-card" data-category="skills">
+            <div class="tool-icon tool-icon--violet"><i class="fa-solid fa-chart-pie" aria-hidden="true"></i></div>
+            <div class="tool-info">
+              <div class="tool-name">Pensamiento Analítico</div>
+              <p class="tool-desc">Resolución de problemas TI</p>
+            </div>
+          </div>
+
+          <div class="glass-card tool-card" data-category="skills">
+            <div class="tool-icon tool-icon--violet"><i class="fa-solid fa-list-check" aria-hidden="true"></i></div>
+            <div class="tool-info">
+              <div class="tool-name">Recopilación de Requerimientos</div>
+              <p class="tool-desc">Análisis de sistemas</p>
+            </div>
+          </div>
+
+          <div class="glass-card tool-card" data-category="skills">
+            <div class="tool-icon tool-icon--violet"><i class="fa-solid fa-lightbulb" aria-hidden="true"></i></div>
+            <div class="tool-info">
+              <div class="tool-name">Desarrollo de Emprendimientos</div>
+              <p class="tool-desc">Gestión metodológica</p>
+            </div>
+          </div>
+
+          <div class="glass-card tool-card" data-category="skills">
+            <div class="tool-icon"><i class="fa-solid fa-language" aria-hidden="true"></i></div>
+            <div class="tool-info">
+              <div class="tool-name">Inglés</div>
+              <p class="tool-desc">Competencia Lingüística</p>
+            </div>
+          </div>
+
+          <!-- Logros -->
+          <div class="glass-card tool-card" data-category="achievements">
+            <div class="tool-icon tool-icon--amber"><i class="fa-solid fa-trophy" aria-hidden="true"></i></div>
+            <div class="tool-info">
+              <div class="tool-name">Promedio Destacado</div>
+              <p class="tool-desc">Área de Ingeniería en Información</p>
+            </div>
+          </div>
+
+          <div class="glass-card tool-card" data-category="achievements">
+            <div class="tool-icon tool-icon--amber"><i class="fa-solid fa-globe" aria-hidden="true"></i></div>
+            <div class="tool-info">
+              <div class="tool-name">Implementación de Páginas Web</div>
+              <p class="tool-desc">Diseño HTML y herramientas</p>
+            </div>
+          </div>
+
+          <div class="glass-card tool-card" data-category="achievements">
+            <div class="tool-icon tool-icon--amber"><i class="fa-solid fa-building-user" aria-hidden="true"></i></div>
+            <div class="tool-info">
+              <div class="tool-name">Eventos con Empresas</div>
+              <p class="tool-desc">Participación y conexión corporativa</p>
+            </div>
+          </div>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- Courses Section -->
+    <section id="courses">
+      <div class="container">
+        <span class="section-tag">
+          <i class="fa-solid fa-certificate" aria-hidden="true"></i> Formación Continua
+        </span>
+        <h2 class="section-title">Cursos Relevantes &amp; Certificaciones</h2>
+        <p class="section-subtitle">
+          Certificaciones en inteligencia artificial, análisis de datos, programación y servicios en la nube.
+        </p>
+
+        <div class="courses-filter" role="group" aria-label="Filtrar certificaciones por institución">
+          <button type="button" class="filter-btn active" data-filter="all">Todos</button>
+          <button type="button" class="filter-btn" data-filter="daxus">Daxus LATAM</button>
+          <button type="button" class="filter-btn" data-filter="aws">AWS Skill Builder</button>
+          <button type="button" class="filter-btn" data-filter="empowerdata">Empowerdata LATAM</button>
+          <button type="button" class="filter-btn" data-filter="zakidata">ZAKIDATA</button>
+          <button type="button" class="filter-btn" data-filter="linkedin">LinkedIn Learning</button>
+          <button type="button" class="filter-btn" data-filter="nasba">NASBA</button>
+        </div>
+
+        <div class="courses-grid">
+          <div class="glass-card course-card" data-institution="daxus">
+            <div class="course-icon"><i class="fa-brands fa-python" aria-hidden="true"></i></div>
+            <div class="course-body">
+              <div class="course-title">Curso de Python</div>
+              <div class="course-provider"><i class="fa-solid fa-globe" aria-hidden="true"></i> Daxus LATAM</div>
+              <button type="button" class="btn btn-secondary btn-sm view-cert-btn"
+                data-cert="Certificaciones/Curso Python.pdf" data-aspect-ratio="1.415"
+                data-title="Certificado: Curso de Python (Daxus LATAM)">
+                <i class="fa-solid fa-file-pdf text-gradient" aria-hidden="true"></i> Ver Certificado
+              </button>
+            </div>
+          </div>
+
+          <div class="glass-card course-card" data-institution="empowerdata">
+            <div class="course-icon course-icon--emerald"><i class="fa-solid fa-table" aria-hidden="true"></i></div>
+            <div class="course-body">
+              <div class="course-title">Curso de Excel</div>
+              <div class="course-provider"><i class="fa-solid fa-globe" aria-hidden="true"></i> Empowerdata LATAM</div>
+              <button type="button" class="btn btn-secondary btn-sm view-cert-btn"
+                data-cert="Certificaciones/Curso Excel.pdf" data-aspect-ratio="1.415"
+                data-title="Certificado: Curso de Excel (Empowerdata LATAM)">
+                <i class="fa-solid fa-file-pdf text-gradient" aria-hidden="true"></i> Ver Certificado
+              </button>
+            </div>
+          </div>
+
+          <div class="glass-card course-card" data-institution="zakidata">
+            <div class="course-icon course-icon--amber"><i class="fa-solid fa-chart-column" aria-hidden="true"></i></div>
+            <div class="course-body">
+              <div class="course-title">Curso de Power BI</div>
+              <div class="course-provider"><i class="fa-solid fa-globe" aria-hidden="true"></i> ZAKIDATA</div>
+              <button type="button" class="btn btn-secondary btn-sm view-cert-btn"
+                data-cert="Certificaciones/Curso PowerBi.pdf" data-aspect-ratio="1.415"
+                data-title="Certificado: Curso de Power BI (ZAKIDATA)">
+                <i class="fa-solid fa-file-pdf text-gradient" aria-hidden="true"></i> Ver Certificado
+              </button>
+            </div>
+          </div>
+
+          <div class="glass-card course-card" data-institution="daxus">
+            <div class="course-icon course-icon--violet"><i class="fa-solid fa-brain" aria-hidden="true"></i></div>
+            <div class="course-body">
+              <div class="course-title">Curso de Inteligencia Artificial</div>
+              <div class="course-provider"><i class="fa-solid fa-robot" aria-hidden="true"></i> Daxus LATAM</div>
+              <button type="button" class="btn btn-secondary btn-sm view-cert-btn"
+                data-cert="Certificaciones/Curso IA.pdf" data-aspect-ratio="1.415"
+                data-title="Certificado: Curso de Inteligencia Artificial (Daxus LATAM)">
+                <i class="fa-solid fa-file-pdf text-gradient" aria-hidden="true"></i> Ver Certificado
+              </button>
+            </div>
+          </div>
+
+          <div class="glass-card course-card" data-institution="daxus">
+            <div class="course-icon course-icon--violet"><i class="fa-solid fa-robot" aria-hidden="true"></i></div>
+            <div class="course-body">
+              <div class="course-title">Agentes de IA</div>
+              <div class="course-provider"><i class="fa-solid fa-globe" aria-hidden="true"></i> Daxus LATAM</div>
+              <button type="button" class="btn btn-secondary btn-sm view-cert-btn" data-aspect-ratio="1.415"
+                data-cert="Certificaciones/Agentes de IA (Daxus LATAM).pdf"
+                data-title="Certificado: Agentes de IA (Daxus LATAM)">
+                <i class="fa-solid fa-file-pdf text-gradient" aria-hidden="true"></i> Ver Certificado
+              </button>
+            </div>
+          </div>
+
+          <div class="glass-card course-card" data-institution="daxus">
+            <div class="course-icon course-icon--violet"><i class="fa-solid fa-microchip" aria-hidden="true"></i></div>
+            <div class="course-body">
+              <div class="course-title">Inmersión Claude en la Práctica</div>
+              <div class="course-provider"><i class="fa-solid fa-globe" aria-hidden="true"></i> Daxus LATAM · 8 horas</div>
+              <button type="button" class="btn btn-secondary btn-sm view-cert-btn" data-aspect-ratio="1.415"
+                data-cert="Certificaciones/Inmersión IA en la Práctica (Daxus LATAM).pdf"
+                data-title="Certificado: Inmersión Claude en la Práctica (Daxus LATAM)">
+                <i class="fa-solid fa-file-pdf text-gradient" aria-hidden="true"></i> Ver Certificado
+              </button>
+            </div>
+          </div>
+
+          <div class="glass-card course-card" data-institution="aws">
+            <div class="course-icon course-icon--amber"><i class="fa-brands fa-aws" aria-hidden="true"></i></div>
+            <div class="course-body">
+              <div class="course-title">AWS Cloud Practitioner Essentials</div>
+              <div class="course-provider"><i class="fa-solid fa-cloud" aria-hidden="true"></i> AWS Skill Builder</div>
+              <button type="button" class="btn btn-secondary btn-sm view-cert-btn" data-aspect-ratio="1.415"
+                data-cert="Certificaciones/AWS Cloud Practitioner Essentials (AWS Skill Builder).pdf"
+                data-title="Certificado: AWS Cloud Practitioner Essentials (AWS Skill Builder)">
+                <i class="fa-solid fa-file-pdf text-gradient" aria-hidden="true"></i> Ver Certificado
+              </button>
+            </div>
+          </div>
+
+          <div class="glass-card course-card" data-institution="linkedin">
+            <div class="course-icon course-icon--linkedin"><i class="fa-brands fa-linkedin" aria-hidden="true"></i></div>
+            <div class="course-body">
+              <div class="course-title">What is Generative AI</div>
+              <div class="course-provider"><i class="fa-brands fa-linkedin" aria-hidden="true"></i> LinkedIn Learning</div>
+              <button type="button" class="btn btn-secondary btn-sm view-cert-btn" data-aspect-ratio="1.294"
+                data-cert="Certificaciones/What is Generative AI (LinkedIn Learning).pdf"
+                data-title="Certificado: What is Generative AI (LinkedIn Learning)">
+                <i class="fa-solid fa-file-pdf text-gradient" aria-hidden="true"></i> Ver Certificado
+              </button>
+            </div>
+          </div>
+
+          <div class="glass-card course-card" data-institution="nasba">
+            <div class="course-icon course-icon--cyan"><i class="fa-solid fa-award" aria-hidden="true"></i></div>
+            <div class="course-body">
+              <div class="course-title">What is Generative AI (NASBA)</div>
+              <div class="course-provider"><i class="fa-solid fa-graduation-cap" aria-hidden="true"></i> National Association of State Boards of Accountancy</div>
+              <button type="button" class="btn btn-secondary btn-sm view-cert-btn" data-aspect-ratio="1.294"
+                data-cert="Certificaciones/What is Generative AI (National Association of State Boards of Accountancy - NASBA).pdf"
+                data-title="Certificado: What is Generative AI (NASBA)">
+                <i class="fa-solid fa-file-pdf text-gradient" aria-hidden="true"></i> Ver Certificado
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Contact & Socials Section -->
+    <section id="contact">
+      <div class="container">
+        <span class="section-tag">
+          <i class="fa-solid fa-paper-plane" aria-hidden="true"></i> Contacto Directo
+        </span>
+        <h2 class="section-title">¿Hablamos de tu próximo proyecto?</h2>
+        <p class="section-subtitle">
+          Estoy disponible para oportunidades laborales, consultorías de automatización de procesos TI y coordinación de
+          proyectos.
+        </p>
+
+        <div class="contact-grid">
+          <div class="contact-info-stack">
+            <button type="button" class="contact-card-item contact-copy-btn" id="copy-email-btn"
+              title="Haz clic para copiar el correo electrónico"
+              aria-label="Copiar correo electrónico luismanuel1402@gmail.com">
+              <span class="contact-icon" aria-hidden="true"><i class="fa-solid fa-envelope"></i></span>
+              <span class="contact-card-body">
+                <span class="contact-card-label">Correo Electrónico</span>
+                <span class="contact-card-value">luismanuel1402@gmail.com</span>
+              </span>
+              <span class="copy-action-badge" aria-hidden="true">
+                <i class="fa-regular fa-copy"></i> <span>Copiar</span>
+              </span>
+            </button>
+
+            <button type="button" class="contact-card-item contact-copy-btn" id="copy-phone-btn"
+              title="Haz clic para copiar el teléfono"
+              aria-label="Copiar teléfono +58 424-4598847">
+              <span class="contact-icon" aria-hidden="true"><i class="fa-solid fa-phone"></i></span>
+              <span class="contact-card-body">
+                <span class="contact-card-label">Teléfono / WhatsApp</span>
+                <span class="contact-card-value">(+58) 424-4598847</span>
+              </span>
+              <span class="copy-action-badge" aria-hidden="true">
+                <i class="fa-regular fa-copy"></i> <span>Copiar</span>
+              </span>
+            </button>
+
+            <div class="contact-card-item">
+              <span class="contact-icon" aria-hidden="true"><i class="fa-solid fa-location-dot"></i></span>
+              <div class="contact-card-body">
+                <span class="contact-card-label">Ubicación</span>
+                <span class="contact-card-value">Valencia, Estado Carabobo, Venezuela</span>
+              </div>
+            </div>
+
+            <!-- Social Links -->
+            <div class="social-links">
+              <a href="https://linkedin.com/in/LuisManuelGarciaRivero" target="_blank" rel="noopener noreferrer"
+                class="btn btn-secondary btn-icon social-btn" aria-label="Perfil de LinkedIn de Luis Manuel García Rivero"
+                title="LinkedIn">
+                <i class="fa-brands fa-linkedin-in" aria-hidden="true"></i>
+              </a>
+              <a href="https://github.com/LuismanuelGR" target="_blank" rel="noopener noreferrer"
+                class="btn btn-secondary btn-icon social-btn" aria-label="Perfil de GitHub de Luis Manuel García Rivero"
+                title="GitHub">
+                <i class="fa-brands fa-github" aria-hidden="true"></i>
+              </a>
+              <a href="https://instagram.com/LUISMANUELGARCIARIVERO" target="_blank" rel="noopener noreferrer"
+                class="btn btn-secondary btn-icon social-btn" aria-label="Perfil de Instagram de Luis Manuel García Rivero"
+                title="Instagram">
+                <i class="fa-brands fa-instagram" aria-hidden="true"></i>
+              </a>
+            </div>
+          </div>
+
+          <!-- Interactive Contact Form -->
+          <form class="glass-card contact-form" id="contact-form"
+            action="https://formsubmit.co/luismanuel1402@gmail.com" method="POST">
+            <h3 class="card-heading">
+              <i class="fa-solid fa-comment-dots text-gradient" aria-hidden="true"></i> Enviar Mensaje Directo
+            </h3>
+
+            <!-- FormSubmit Configuration -->
+            <input type="hidden" name="_subject" value="Nuevo Mensaje de Contacto desde Portafolio Web - Luis Manuel">
+            <input type="hidden" name="_captcha" value="false">
+            <input type="hidden" name="_template" value="table">
+
+            <div class="form-group">
+              <label class="form-label" for="form-name">Nombre Completo</label>
+              <input type="text" id="form-name" name="Nombre" class="form-input" placeholder="Tu nombre o empresa"
+                autocomplete="name" required>
+            </div>
+
+            <div class="form-group">
+              <label class="form-label" for="form-email">Correo Electrónico</label>
+              <input type="email" id="form-email" name="Email" class="form-input" placeholder="tu@correo.com"
+                autocomplete="email" required>
+            </div>
+
+            <div class="form-group">
+              <label class="form-label" for="form-message">Mensaje</label>
+              <textarea id="form-message" name="Mensaje" class="form-textarea" rows="4"
+                placeholder="Escribe aquí tu mensaje o propuesta de proyecto..." required></textarea>
+            </div>
+
+            <button type="submit" class="btn btn-primary contact-submit-btn">
+              <i class="fa-solid fa-paper-plane" aria-hidden="true"></i> Enviar Mensaje
+            </button>
+          </form>
+
+        </div>
+      </div>
+    </section>
+
+  </main>
 
   <!-- Footer -->
   <footer>
     <div class="container">
       <p>© 2026 <strong>Luis Manuel García Rivero</strong>. Todos los derechos reservados.</p>
-      <p style="font-size: 0.8rem; margin-top: 6px; color: var(--text-muted);">
+      <p class="footer-note">
         Diseñado con tecnología web interactiva de alto rendimiento | Ingeniero en Información
       </p>
     </div>
   </footer>
 
   <!-- Modal Dialog: SISPRO Details -->
-  <div class="modal-overlay" id="sispro-modal">
+  <div class="modal-overlay" id="sispro-modal" role="dialog" aria-modal="true" aria-labelledby="sispro-modal-title">
     <div class="modal-container">
-      <button class="modal-close-btn" id="close-sispro-modal">&times;</button>
+      <button type="button" class="modal-close-btn" id="close-sispro-modal" aria-label="Cerrar ventana">&times;</button>
 
-      <span class="hero-pill" style="margin-bottom: 16px;">Asignación Especial de Grado | Papeles Venezolanos,
-        C.A.</span>
-      <h2 style="font-size: 2rem; margin-bottom: 16px;" class="text-gradient">
+      <span class="hero-pill hero-pill--cyan hero-pill--compact">Asignación Especial de Grado | Papeles Venezolanos, C.A.</span>
+      <h2 id="sispro-modal-title" class="modal-title text-gradient">
         Sistema SISPRO - Mejora &amp; Automatización de Procesos
       </h2>
 
-      <div style="color: var(--text-secondary); line-height: 1.7; font-size: 1rem;">
-        <p style="margin-bottom: 16px;">
+      <div class="modal-body">
+        <p class="modal-lead">
           El <strong>Sistema SISPRO</strong> fue concebido e implementado en las áreas productivas de la empresa
           <strong>Papeles Venezolanos, C.A.</strong> con el objetivo fundamental de resolver cuellos de botella
           informáticos, digitalizar el flujo de información en plantas de manufactura y eliminar procesos manuales en
           papel.
         </p>
 
-        <h4 style="color: var(--text-primary); margin: 20px 0 10px; font-size: 1.2rem;">
-          <i class="fa-solid fa-circle-check text-gradient"></i> Componentes Principales del Sistema:
+        <h4 class="modal-section-heading">
+          <i class="fa-solid fa-circle-check text-gradient" aria-hidden="true"></i> Componentes Principales del Sistema:
         </h4>
-        <ul style="padding-left: 20px; margin-bottom: 20px;">
+        <ul class="modal-list">
           <li><strong>Módulo de Captura de Datos en Planta:</strong> Interfaces adaptadas para operadores de producción
             en tiempo real.</li>
           <li><strong>Control de Inventario y Materia Prima:</strong> Trazabilidad completa de insumos y producto
             terminado.</li>
-          <li><strong>Motor de Reportes e KPI:</strong> Generación automática de gráficos estadísticos para gerencia de
+          <li><strong>Motor de Reportes y KPI:</strong> Generación automática de gráficos estadísticos para gerencia de
             TI y operaciones.</li>
           <li><strong>Módulo de Alertas Preventivas:</strong> Notificaciones tempranas de incidencias o desvíos
             productivos.</li>
         </ul>
 
-        <h4 style="color: var(--text-primary); margin: 20px 0 10px; font-size: 1.2rem;">
-          <i class="fa-solid fa-chart-line text-gradient"></i> Resultados e Impacto Empresarial:
+        <h4 class="modal-section-heading">
+          <i class="fa-solid fa-chart-line text-gradient" aria-hidden="true"></i> Resultados e Impacto Empresarial:
         </h4>
-        <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 16px; margin-top: 10px;">
-          <div
-            style="padding: 16px; background: rgba(6, 182, 212, 0.08); border-radius: var(--radius-md); border: 1px solid rgba(6, 182, 212, 0.2);">
-            <strong style="color: var(--accent-cyan); font-size: 1.4rem;">-65%</strong>
-            <p style="font-size: 0.85rem; margin-top: 4px;">Reducción en tiempo de procesamiento de datos operacionales.
-            </p>
+        <div class="sispro-metrics-grid">
+          <div class="sispro-metric sispro-metric--cyan">
+            <strong>-65%</strong>
+            <p>Reducción en tiempo de procesamiento de datos operacionales.</p>
           </div>
-          <div
-            style="padding: 16px; background: rgba(139, 92, 246, 0.08); border-radius: var(--radius-md); border: 1px solid rgba(139, 92, 246, 0.2);">
-            <strong style="color: var(--accent-violet); font-size: 1.4rem;">100%</strong>
-            <p style="font-size: 0.85rem; margin-top: 4px;">Digitalización integral del seguimiento de producción.</p>
+          <div class="sispro-metric sispro-metric--violet">
+            <strong>100%</strong>
+            <p>Digitalización integral del seguimiento de producción.</p>
           </div>
         </div>
       </div>
@@ -852,34 +1028,49 @@
   </div>
 
   <!-- Modal Dialog: Certificate Viewer -->
-  <div class="modal-overlay" id="cert-modal">
+  <div class="modal-overlay" id="cert-modal" role="dialog" aria-modal="true" aria-labelledby="cert-modal-title">
     <div class="modal-container cert-modal-container">
-      <button class="modal-close-btn" id="close-cert-modal">&times;</button>
+      <button type="button" class="modal-close-btn" id="close-cert-modal" aria-label="Cerrar ventana">&times;</button>
 
       <div class="cert-modal-header">
-        <span class="hero-pill">Visualizador de Certificados</span>
+        <span class="hero-pill hero-pill--cyan hero-pill--compact">Visualizador de Certificados</span>
         <h2 class="text-gradient" id="cert-modal-title">Certificado Académico</h2>
       </div>
 
-      <div class="cert-viewer">
-        <iframe id="cert-iframe" src="" title="Vista previa del certificado"></iframe>
+      <div class="cert-viewer" id="cert-viewer" data-state="idle">
+        <div class="cert-loader" id="cert-loader" aria-live="polite">
+          <i class="fa-solid fa-circle-notch fa-spin" aria-hidden="true"></i>
+          <span>Cargando vista previa del certificado...</span>
+        </div>
+
+        <canvas id="cert-canvas" class="cert-canvas" hidden aria-label="Vista previa del certificado"></canvas>
+        <img id="cert-image" class="cert-image" src="" alt="" hidden>
+        <iframe id="cert-iframe" class="cert-iframe" src="about:blank" title="Vista previa del certificado" hidden></iframe>
+
+        <div class="cert-fallback" id="cert-fallback" hidden>
+          <div class="cert-fallback-icon" aria-hidden="true">
+            <i class="fa-solid fa-file-pdf"></i>
+          </div>
+          <h3 id="cert-fallback-title">Vista previa no disponible en este navegador</h3>
+          <p>Puedes abrir el certificado completo en una pestaña nueva o descargarlo directamente en formato PDF.</p>
+        </div>
       </div>
 
       <div class="cert-modal-actions">
-        <a id="cert-open-link" href="#" target="_blank" rel="noopener" class="btn btn-secondary">
-          <i class="fa-solid fa-arrow-up-right-from-square"></i> Abrir en otra pestaña
+        <a id="cert-open-link" href="#" target="_blank" rel="noopener noreferrer" class="btn btn-secondary">
+          <i class="fa-solid fa-arrow-up-right-from-square" aria-hidden="true"></i> Abrir en otra pestaña
         </a>
         <a id="cert-download-link" href="#" download class="btn btn-primary">
-          <i class="fa-solid fa-download"></i> Descargar certificado
+          <i class="fa-solid fa-download" aria-hidden="true"></i> Descargar certificado
         </a>
-        <button class="btn btn-secondary" id="close-cert-modal-btn">Cerrar</button>
+        <button type="button" class="btn btn-secondary" id="close-cert-modal-btn">Cerrar</button>
       </div>
     </div>
   </div>
 
   <!-- Toast Notification Container -->
-  <div class="toast" id="toast-notification">
-    <i class="fa-solid fa-circle-check" style="color: var(--accent-cyan); font-size: 1.4rem;"></i>
+  <div class="toast" id="toast-notification" role="status" aria-live="polite">
+    <i class="fa-solid fa-circle-check" aria-hidden="true"></i>
     <span id="toast-message">Mensaje enviado exitosamente.</span>
   </div>
 
@@ -887,8 +1078,10 @@
     <i class="fa-solid fa-arrow-up" aria-hidden="true"></i>
   </button>
 
-  <!-- JavaScript -->
-  <script src="script.js"></script>
+  <!-- PDF.js & JavaScript -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js" defer
+    crossorigin="anonymous" referrerpolicy="no-referrer"></script>
+  <script src="script.js" defer></script>
 </body>
 
 </html>
