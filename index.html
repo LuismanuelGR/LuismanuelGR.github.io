@@ -11,7 +11,7 @@
     content="Luis Manuel Garcia Rivero, Ingeniero en Informacion, Automatizacion TI, Desarrollo Web, Portafolio, SISPRO, Papeles Venezolanos, Vida UNITEC, Valencia Venezuela">
   <meta name="author" content="Luis Manuel García Rivero">
   <meta name="robots" content="index, follow">
-  <meta name="theme-color" content="#07090e">
+  <meta name="theme-color" content="#060b16">
   <link rel="canonical" href="https://luismanuelgr.github.io/">
 
   <!-- Open Graph / LinkedIn / WhatsApp -->
@@ -67,7 +67,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="preconnect" href="https://cdnjs.cloudflare.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800&display=swap"
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&family=Outfit:wght@300;400;500;600;700;800&display=swap"
     rel="stylesheet">
 
   <!-- Font Awesome Icons -->
@@ -80,8 +80,52 @@
 
 <body>
 
-  <!-- Background Ambient Glow -->
+  <!-- Background Atmospheric Canvas (Blueprint Grid + Data Network + Ambient Glows) -->
   <div class="bg-glow-container" aria-hidden="true">
+    <div class="bg-grid-layer"></div>
+    <svg class="bg-network-svg" viewBox="0 0 1440 900" preserveAspectRatio="xMidYMid slice" focusable="false">
+      <g stroke="url(#net-line-grad)" stroke-width="1" fill="none" opacity="0.6">
+        <path d="M80 140 L310 210 L520 120 L780 190 L1060 110 L1320 220" />
+        <path d="M160 440 L390 360 L670 460 L960 340 L1240 430" />
+        <path d="M110 740 L360 660 L640 760 L940 650 L1290 730" />
+        <path d="M310 210 L390 360 L360 660" />
+        <path d="M780 190 L670 460 L640 760" />
+        <path d="M1060 110 L960 340 L940 650" />
+        <path d="M520 120 L670 460 L960 340" class="net-stream" stroke-dasharray="4 6" />
+        <path d="M1320 220 L1240 430 L1290 730" class="net-stream" stroke-dasharray="4 6" />
+      </g>
+      <g fill="none" stroke="#38bdf8" stroke-width="0.9" opacity="0.35">
+        <circle cx="310" cy="210" r="18" />
+        <circle cx="670" cy="460" r="24" />
+        <circle cx="1060" cy="110" r="16" />
+        <circle cx="940" cy="650" r="20" />
+      </g>
+      <g fill="#22d3ee">
+        <circle cx="80" cy="140" r="2.5" />
+        <circle cx="310" cy="210" r="3.5" />
+        <circle cx="520" cy="120" r="2.8" />
+        <circle cx="780" cy="190" r="3.2" />
+        <circle cx="1060" cy="110" r="3.5" />
+        <circle cx="1320" cy="220" r="2.8" />
+        <circle cx="160" cy="440" r="2.5" />
+        <circle cx="390" cy="360" r="3.2" />
+        <circle cx="670" cy="460" r="4" />
+        <circle cx="960" cy="340" r="3" />
+        <circle cx="1240" cy="430" r="2.8" />
+        <circle cx="110" cy="740" r="2.5" />
+        <circle cx="360" cy="660" r="3" />
+        <circle cx="640" cy="760" r="3.2" />
+        <circle cx="940" cy="650" r="3.5" />
+        <circle cx="1290" cy="730" r="2.8" />
+      </g>
+      <defs>
+        <linearGradient id="net-line-grad" x1="0%" y1="0%" x2="100%" y2="100%">
+          <stop offset="0%" stop-color="#22d3ee" stop-opacity="0.7" />
+          <stop offset="50%" stop-color="#3b82f6" stop-opacity="0.55" />
+          <stop offset="100%" stop-color="#8b5cf6" stop-opacity="0.65" />
+        </linearGradient>
+      </defs>
+    </svg>
     <div class="glow-orb glow-orb-1"></div>
     <div class="glow-orb glow-orb-2"></div>
     <div class="glow-orb glow-orb-3"></div>
@@ -91,6 +135,9 @@
 
   <!-- Floating Glass Navbar -->
   <nav class="navbar" aria-label="Navegación principal">
+    <div class="scroll-progress-track" aria-hidden="true">
+      <div class="scroll-progress-bar" id="scroll-progress-bar"></div>
+    </div>
     <a href="#hero" class="nav-brand">
       <i class="fa-solid fa-code text-gradient" aria-hidden="true"></i>
       <span>Luis Manuel <span class="nav-brand-tag">&lt;Rivero /&gt;</span></span>
@@ -130,6 +177,9 @@
         <div class="hero-grid">
           <div class="hero-content">
             <div class="hero-badge-group">
+              <span class="hero-pill hero-pill--status">
+                <span class="status-dot status-dot--live" aria-hidden="true"></span> Disponible para Proyectos TI
+              </span>
               <span class="hero-pill hero-pill--violet">
                 <i class="fa-solid fa-graduation-cap" aria-hidden="true"></i> Ingeniero en Información
               </span>
@@ -187,7 +237,8 @@
 
             <div class="floating-badge badge-top">
               <i class="fa-solid fa-award" aria-hidden="true"></i>
-              <div>
+              <div class="telemetry-body">
+                <span class="telemetry-meta">ACADÉMICO · UNITEC</span>
                 <h4>Promedio Destacado</h4>
                 <p>Universidad Tecnológica del Centro</p>
               </div>
@@ -195,9 +246,10 @@
 
             <div class="floating-badge badge-bottom">
               <i class="fa-solid fa-users-gear" aria-hidden="true"></i>
-              <div>
+              <div class="telemetry-body">
+                <span class="telemetry-meta">LIDERAZGO · 2025–2026</span>
                 <h4>Coordinador General</h4>
-                <p>Vida UNITEC (2025 - 2026)</p>
+                <p>Vida UNITEC</p>
               </div>
             </div>
           </div>
@@ -362,6 +414,7 @@
 
         <!-- Container for Work Experience -->
         <div class="timeline-wrapper" id="timeline-work-content" role="tabpanel" aria-labelledby="tab-work">
+          <div class="timeline-progress-line" aria-hidden="true"></div>
 
           <div class="timeline-item">
             <div class="timeline-node" aria-hidden="true"></div>
@@ -405,6 +458,7 @@
         <!-- Container for Vida UNITEC Timeline -->
         <div class="timeline-wrapper" id="timeline-unitec-content" role="tabpanel" aria-labelledby="tab-unitec"
           hidden>
+          <div class="timeline-progress-line" aria-hidden="true"></div>
 
           <div class="timeline-item">
             <div class="timeline-node timeline-node--violet" aria-hidden="true"></div>
@@ -477,6 +531,12 @@
 
           <!-- Project: Portafolio Interactivo -->
           <article class="glass-card project-card">
+            <div class="project-spec-bar">
+              <span class="project-spec-id">SYS-WEB // PROD</span>
+              <span class="status-chip status-chip--live">
+                <span class="status-dot status-dot--live" aria-hidden="true"></span> Publicado
+              </span>
+            </div>
             <div class="project-header">
               <span class="hero-pill hero-pill--cyan hero-pill--compact">
                 <i class="fa-solid fa-globe" aria-hidden="true"></i> luismanuelgr.github.io
@@ -496,12 +556,15 @@
               </div>
             </div>
 
-            <div class="project-tech" aria-label="Tecnologías y herramientas utilizadas">
-              <span class="tag-pill">HTML5 Semántico</span>
-              <span class="tag-pill">CSS3 Responsive</span>
-              <span class="tag-pill">JavaScript Vanilla</span>
-              <span class="tag-pill">GitHub Pages</span>
-              <span class="tag-pill">SEO &amp; A11y</span>
+            <div class="project-stack-group">
+              <span class="tech-stack-label">Stack &amp; Arquitectura</span>
+              <div class="project-tech" aria-label="Tecnologías y herramientas utilizadas">
+                <span class="tag-pill">HTML5 Semántico</span>
+                <span class="tag-pill">CSS3 Responsive</span>
+                <span class="tag-pill">JavaScript Vanilla</span>
+                <span class="tag-pill">GitHub Pages</span>
+                <span class="tag-pill">SEO &amp; A11y</span>
+              </div>
             </div>
 
             <div class="project-links">
@@ -518,9 +581,15 @@
 
           <!-- Confidential Projects Participation Note -->
           <aside class="glass-card confidential-card" aria-label="Participación en proyectos clasificados">
+            <div class="project-spec-bar">
+              <span class="project-spec-id">SYS-NDA // PRIVADO</span>
+              <span class="status-chip status-chip--private">
+                <i class="fa-solid fa-lock" aria-hidden="true"></i> Clasificado
+              </span>
+            </div>
             <div class="project-header">
               <span class="hero-pill hero-pill--violet hero-pill--compact">
-                <i class="fa-solid fa-lock" aria-hidden="true"></i> Acceso Restringido
+                <i class="fa-solid fa-shield-halved" aria-hidden="true"></i> Acceso Restringido
               </span>
               <h3 class="project-title">Participación en Proyectos Clasificados</h3>
               <p class="card-copy card-copy--sm">

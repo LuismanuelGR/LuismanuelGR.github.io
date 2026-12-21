@@ -23,7 +23,7 @@ document.addEventListener('DOMContentLoaded', () => {
       // Ignore storage errors in restricted browsing contexts
     }
     if (themeColorMeta) {
-      themeColorMeta.setAttribute('content', theme === 'dark' ? '#07090e' : '#f8fafc');
+      themeColorMeta.setAttribute('content', theme === 'dark' ? '#060b16' : '#f8fafc');
     }
     if (themeIcon) {
       themeIcon.className = theme === 'dark' ? 'fa-solid fa-moon' : 'fa-solid fa-sun';
@@ -102,9 +102,10 @@ document.addEventListener('DOMContentLoaded', () => {
   }
 
   // ----------------------------------------------------
-  // 3. Stats Counter Enhancement (values already visible in HTML)
+  // 3. Stats Counter Enhancement (KPIs count up smoothly on view)
   // ----------------------------------------------------
   const statNumbers = document.querySelectorAll('.stat-number');
+  const heroStats = document.querySelector('.hero-stats');
   let countersAnimated = false;
 
   function animateCounters() {
@@ -114,12 +115,12 @@ document.addEventListener('DOMContentLoaded', () => {
     statNumbers.forEach(stat => {
       const target = parseInt(stat.getAttribute('data-target') || '0', 10);
       const suffix = stat.getAttribute('data-suffix') ?? (stat.textContent.includes('%') ? '%' : '+');
-      const duration = 800;
+      const duration = 950;
       const startTime = performance.now();
 
       function tick(now) {
         const progress = Math.min((now - startTime) / duration, 1);
-        const eased = 1 - Math.pow(1 - progress, 3);
+        const eased = progress === 1 ? 1 : 1 - Math.pow(2, -10 * progress);
         const currentValue = Math.round(eased * target);
         stat.textContent = `${currentValue}${suffix}`;
         if (progress < 1) {
@@ -133,10 +134,9 @@ document.addEventListener('DOMContentLoaded', () => {
     });
   }
 
-  const heroSection = document.getElementById('hero');
-  if (heroSection && !prefersReducedMotion()) {
-    const heroRect = heroSection.getBoundingClientRect();
-    if (heroRect.top < window.innerHeight && heroRect.bottom > 0) {
+  if (heroStats && !prefersReducedMotion()) {
+    const statsRect = heroStats.getBoundingClientRect();
+    if (statsRect.top < window.innerHeight * 0.95 && statsRect.bottom > 0) {
       animateCounters();
     } else if ('IntersectionObserver' in window) {
       const counterObserver = new IntersectionObserver((entries) => {
@@ -144,17 +144,46 @@ document.addEventListener('DOMContentLoaded', () => {
           animateCounters();
           counterObserver.disconnect();
         }
-      }, { threshold: 0.05 });
-      counterObserver.observe(heroSection);
+      }, { threshold: 0.2 });
+      counterObserver.observe(heroStats);
     }
   }
 
   // ----------------------------------------------------
-  // 4. Timeline Tab Switcher (Work vs Vida UNITEC)
+  // 4. Timeline Tab Switcher & Progressive Data Bus
   // ----------------------------------------------------
   const tabBtns = document.querySelectorAll('.timeline-controls .tab-btn');
   const workContent = document.getElementById('timeline-work-content');
   const unitecContent = document.getElementById('timeline-unitec-content');
+
+  function updateTimelineBusProgress() {
+    const activeTimeline = document.querySelector('.timeline-wrapper:not([hidden])');
+    if (!activeTimeline) return;
+
+    const progressLine = activeTimeline.querySelector('.timeline-progress-line');
+    const nodes = activeTimeline.querySelectorAll('.timeline-node');
+
+    if (prefersReducedMotion()) {
+      if (progressLine) progressLine.style.setProperty('--bus-progress', '1');
+      nodes.forEach(node => node.classList.add('is-active'));
+      return;
+    }
+
+    const rect = activeTimeline.getBoundingClientRect();
+    const triggerY = window.innerHeight * 0.72;
+    const rawProgress = rect.height > 0 ? (triggerY - rect.top) / rect.height : 0;
+    const clampedProgress = Math.min(Math.max(rawProgress, 0), 1);
+
+    if (progressLine) {
+      progressLine.style.setProperty('--bus-progress', clampedProgress.toFixed(4));
+    }
+
+    nodes.forEach(node => {
+      const nodeRect = node.getBoundingClientRect();
+      const nodeCenter = nodeRect.top + nodeRect.height / 2;
+      node.classList.toggle('is-active', nodeCenter <= triggerY);
+    });
+  }
 
   tabBtns.forEach(btn => {
     btn.addEventListener('click', () => {
@@ -170,23 +199,36 @@ document.addEventListener('DOMContentLoaded', () => {
         const showWork = target === 'work';
         workContent.hidden = !showWork;
         unitecContent.hidden = showWork;
+
+        const activePanel = showWork ? workContent : unitecContent;
+        activePanel.classList.remove('is-switching');
+        if (!prefersReducedMotion()) {
+          void activePanel.offsetWidth;
+          activePanel.classList.add('is-switching');
+        }
+        updateTimelineBusProgress();
       }
     });
   });
 
-  // Helper for fast, smooth card filter transitions without grid layout jumps
+  // Helper for fast, smooth card filter transitions with micro-stagger
   function animateCardFilter(cards, attrName, filterValue) {
+    let visibleIdx = 0;
     cards.forEach(card => {
       const val = card.getAttribute(attrName);
       const isMatch = filterValue === 'all' || val === filterValue;
 
       if (isMatch) {
+        const delayMs = prefersReducedMotion() ? 0 : Math.min(visibleIdx * 28, 140);
+        visibleIdx += 1;
+        card.style.animationDelay = `${delayMs}ms`;
         card.classList.remove('filter-hidden', 'filter-visible');
         if (!prefersReducedMotion()) {
           void card.offsetWidth; // Restart CSS animation cleanly
           card.classList.add('filter-visible');
         }
       } else {
+        card.style.animationDelay = '0ms';
         card.classList.remove('filter-visible');
         card.classList.add('filter-hidden');
       }
@@ -694,12 +736,27 @@ document.addEventListener('DOMContentLoaded', () => {
   }
 
   // ----------------------------------------------------
-  // 12. Active Nav Link Scroll Spy & Back to Top
+  // 12. Reading Progress, Navbar Glass State, Scroll Spy & Spotlight
   // ----------------------------------------------------
+  const navbar = document.querySelector('.navbar');
+  const scrollProgressBar = document.getElementById('scroll-progress-bar');
   const sections = document.querySelectorAll('main section[id]');
   const navLinks = document.querySelectorAll('.nav-link');
   const backToTopBtn = document.getElementById('back-to-top');
   let scrollTicking = false;
+
+  function updateScrollProgressAndNavbar() {
+    const scrollTop = window.scrollY;
+    const maxScroll = Math.max(0, document.documentElement.scrollHeight - window.innerHeight);
+    const progress = maxScroll > 0 ? Math.min(Math.max(scrollTop / maxScroll, 0), 1) : 0;
+
+    if (scrollProgressBar) {
+      scrollProgressBar.style.setProperty('--scroll-progress', progress.toFixed(4));
+    }
+    if (navbar) {
+      navbar.classList.toggle('is-scrolled', scrollTop > 24);
+    }
+  }
 
   function updateBackToTopVisibility() {
     if (!backToTopBtn) return;
@@ -733,17 +790,48 @@ document.addEventListener('DOMContentLoaded', () => {
     });
   }
 
-  updateBackToTopVisibility();
-  updateActiveNavLink();
+  function runScrollSync() {
+    updateScrollProgressAndNavbar();
+    updateBackToTopVisibility();
+    updateActiveNavLink();
+    updateTimelineBusProgress();
+  }
+
+  runScrollSync();
 
   window.addEventListener('scroll', () => {
     if (!scrollTicking) {
       window.requestAnimationFrame(() => {
-        updateBackToTopVisibility();
-        updateActiveNavLink();
+        runScrollSync();
         scrollTicking = false;
       });
       scrollTicking = true;
     }
   }, { passive: true });
+
+  window.addEventListener('resize', () => {
+    window.requestAnimationFrame(runScrollSync);
+  }, { passive: true });
+
+  // Desktop-only subtle spotlight border glow (zero overhead on touch devices)
+  if (window.matchMedia('(hover: hover) and (pointer: fine)').matches && !prefersReducedMotion()) {
+    document.querySelectorAll('.glass-card').forEach(card => {
+      let spotFrame = 0;
+      let nextX = 0;
+      let nextY = 0;
+
+      card.addEventListener('pointermove', (event) => {
+        const rect = card.getBoundingClientRect();
+        nextX = event.clientX - rect.left;
+        nextY = event.clientY - rect.top;
+        if (!spotFrame) {
+          spotFrame = window.requestAnimationFrame(() => {
+            card.style.setProperty('--spot-x', `${nextX}px`);
+            card.style.setProperty('--spot-y', `${nextY}px`);
+            spotFrame = 0;
+          });
+        }
+      }, { passive: true });
+    });
+  }
 });
