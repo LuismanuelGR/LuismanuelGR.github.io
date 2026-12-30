@@ -155,33 +155,110 @@ document.addEventListener('DOMContentLoaded', () => {
   const tabBtns = document.querySelectorAll('.timeline-controls .tab-btn');
   const workContent = document.getElementById('timeline-work-content');
   const unitecContent = document.getElementById('timeline-unitec-content');
+  const navbar = document.querySelector('.navbar');
+  const scrollProgressBar = document.getElementById('scroll-progress-bar');
+  const sections = document.querySelectorAll('main section[id]');
+  const navLinks = document.querySelectorAll('.nav-link');
+  const backToTopBtn = document.getElementById('back-to-top');
 
-  function updateTimelineBusProgress() {
+  // Cached layout geometry to avoid layout thrashing during scroll
+  const layoutMetrics = {
+    maxScroll: 0,
+    viewportHeight: window.innerHeight || 0,
+    sectionOffsets: [],
+    timeline: null
+  };
+
+  const scrollState = {
+    progress: -1,
+    scrolled: null,
+    backToTop: null,
+    activeSection: null,
+    busProgress: -1
+  };
+
+  let activeSpotCard = null;
+  let activeSpotRect = null;
+
+  function refreshLayoutMetrics() {
+    const scrollY = window.scrollY;
+    const viewportHeight = window.innerHeight || document.documentElement.clientHeight || 0;
+    const maxScroll = Math.max(0, document.documentElement.scrollHeight - viewportHeight);
+
+    const sectionOffsets = [];
+    sections.forEach(section => {
+      sectionOffsets.push({
+        id: section.getAttribute('id') || '',
+        top: section.offsetTop
+      });
+    });
+
+    let timeline = null;
     const activeTimeline = document.querySelector('.timeline-wrapper:not([hidden])');
-    if (!activeTimeline) return;
+    if (activeTimeline) {
+      const rect = activeTimeline.getBoundingClientRect();
+      const progressLine = activeTimeline.querySelector('.timeline-progress-line');
+      const nodes = Array.from(activeTimeline.querySelectorAll('.timeline-node')).map(el => {
+        const nodeRect = el.getBoundingClientRect();
+        return {
+          el,
+          centerY: nodeRect.top + scrollY + nodeRect.height / 2,
+          active: el.classList.contains('is-active')
+        };
+      });
+      timeline = {
+        progressLine,
+        top: rect.top + scrollY,
+        height: rect.height,
+        nodes
+      };
+    }
 
-    const progressLine = activeTimeline.querySelector('.timeline-progress-line');
-    const nodes = activeTimeline.querySelectorAll('.timeline-node');
+    layoutMetrics.viewportHeight = viewportHeight;
+    layoutMetrics.maxScroll = maxScroll;
+    layoutMetrics.sectionOffsets = sectionOffsets;
+    layoutMetrics.timeline = timeline;
+
+    // Force bus refresh on geometry change (tab switch, filter change, resize)
+    scrollState.busProgress = -1;
+    activeSpotCard = null;
+    activeSpotRect = null;
+  }
+
+  function updateTimelineBusProgress(scrollY) {
+    const timeline = layoutMetrics.timeline;
+    if (!timeline) return;
 
     if (prefersReducedMotion()) {
-      if (progressLine) progressLine.style.setProperty('--bus-progress', '1');
-      nodes.forEach(node => node.classList.add('is-active'));
+      if (timeline.progressLine && scrollState.busProgress !== 1) {
+        timeline.progressLine.style.setProperty('--bus-progress', '1');
+        scrollState.busProgress = 1;
+      }
+      timeline.nodes.forEach(node => {
+        if (!node.active) {
+          node.el.classList.add('is-active');
+          node.active = true;
+        }
+      });
       return;
     }
 
-    const rect = activeTimeline.getBoundingClientRect();
-    const triggerY = window.innerHeight * 0.72;
-    const rawProgress = rect.height > 0 ? (triggerY - rect.top) / rect.height : 0;
+    const triggerY = scrollY + layoutMetrics.viewportHeight * 0.72;
+    const rawProgress = timeline.height > 0 ? (triggerY - timeline.top) / timeline.height : 0;
     const clampedProgress = Math.min(Math.max(rawProgress, 0), 1);
+    const roundedProgress = Number(clampedProgress.toFixed(3));
 
-    if (progressLine) {
-      progressLine.style.setProperty('--bus-progress', clampedProgress.toFixed(4));
+    if (timeline.progressLine && roundedProgress !== scrollState.busProgress) {
+      timeline.progressLine.style.setProperty('--bus-progress', clampedProgress.toFixed(4));
+      scrollState.busProgress = roundedProgress;
     }
 
-    nodes.forEach(node => {
-      const nodeRect = node.getBoundingClientRect();
-      const nodeCenter = nodeRect.top + nodeRect.height / 2;
-      node.classList.toggle('is-active', nodeCenter <= triggerY);
+    timeline.nodes.forEach(node => {
+      const shouldBeActive = node.centerY <= triggerY;
+      if (shouldBeActive !== node.active) {
+        node.el.classList.toggle('is-active', shouldBeActive);
+        node.active = shouldBeActive;
+      }
     });
   }
 
@@ -206,7 +283,8 @@ document.addEventListener('DOMContentLoaded', () => {
           void activePanel.offsetWidth;
           activePanel.classList.add('is-switching');
         }
-        updateTimelineBusProgress();
+        refreshLayoutMetrics();
+        runScrollSync();
       }
     });
   });
@@ -232,6 +310,12 @@ document.addEventListener('DOMContentLoaded', () => {
         card.classList.remove('filter-visible');
         card.classList.add('filter-hidden');
       }
+    });
+
+    // Recompute scroll height & timeline offsets after cards hide/show
+    window.requestAnimationFrame(() => {
+      refreshLayoutMetrics();
+      runScrollSync();
     });
   }
 
@@ -414,6 +498,34 @@ document.addEventListener('DOMContentLoaded', () => {
     setCertViewerState('fallback');
   }
 
+  const PDFJS_URL = 'https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js';
+  const PDFJS_WORKER_URL = 'https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js';
+  let pdfJsLoadPromise = null;
+
+  function ensurePdfJsLoaded() {
+    if (window.pdfjsLib) return Promise.resolve(window.pdfjsLib);
+    if (pdfJsLoadPromise) return pdfJsLoadPromise;
+
+    pdfJsLoadPromise = new Promise((resolve, reject) => {
+      const script = document.createElement('script');
+      script.src = PDFJS_URL;
+      script.async = true;
+      script.crossOrigin = 'anonymous';
+      script.referrerPolicy = 'no-referrer';
+      script.onload = () => {
+        if (window.pdfjsLib) resolve(window.pdfjsLib);
+        else reject(new Error('PDF.js global not found'));
+      };
+      script.onerror = () => {
+        pdfJsLoadPromise = null;
+        reject(new Error('Failed to load PDF.js'));
+      };
+      document.head.appendChild(script);
+    });
+
+    return pdfJsLoadPromise;
+  }
+
   function renderPdfWithFallback(safeUrl, title, token) {
     const isMobileLike = window.matchMedia('(pointer: coarse)').matches || window.innerWidth <= 768;
 
@@ -438,52 +550,50 @@ document.addEventListener('DOMContentLoaded', () => {
       }
     };
 
-    if (!window.pdfjsLib || !certCanvas) {
+    if (!certCanvas) {
       useNativeFallback();
       return;
     }
 
-    try {
-      window.pdfjsLib.GlobalWorkerOptions.workerSrc =
-        'https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js';
+    ensurePdfJsLoaded()
+      .then(pdfjsLib => {
+        if (token !== certRenderToken) return null;
+        pdfjsLib.GlobalWorkerOptions.workerSrc = PDFJS_WORKER_URL;
+        return pdfjsLib.getDocument(safeUrl).promise;
+      })
+      .then(pdf => (pdf && token === certRenderToken ? pdf.getPage(1) : null))
+      .then(page => {
+        if (!page || token !== certRenderToken) return;
 
-      window.pdfjsLib.getDocument(safeUrl).promise
-        .then(pdf => pdf.getPage(1))
-        .then(page => {
+        const baseViewport = page.getViewport({ scale: 1 });
+        const ratio = baseViewport.width / baseViewport.height;
+        applyCertAspectRatio(ratio);
+
+        const viewerWidth = Math.max(certViewer ? certViewer.clientWidth : 640, 320);
+        const dpr = Math.min(Math.max(window.devicePixelRatio || 1, 1.5), 2.5);
+        const renderScale = (viewerWidth / baseViewport.width) * dpr;
+        const scaledViewport = page.getViewport({ scale: renderScale });
+
+        certCanvas.width = Math.ceil(scaledViewport.width);
+        certCanvas.height = Math.ceil(scaledViewport.height);
+        const ctx = certCanvas.getContext('2d', { alpha: false });
+
+        return page.render({ canvasContext: ctx, viewport: scaledViewport }).promise.then(() => {
           if (token !== certRenderToken) return;
-
-          const baseViewport = page.getViewport({ scale: 1 });
-          const ratio = baseViewport.width / baseViewport.height;
-          applyCertAspectRatio(ratio);
-
-          const viewerWidth = Math.max(certViewer ? certViewer.clientWidth : 640, 320);
-          const dpr = Math.min(Math.max(window.devicePixelRatio || 1, 1.5), 2.5);
-          const renderScale = (viewerWidth / baseViewport.width) * dpr;
-          const scaledViewport = page.getViewport({ scale: renderScale });
-
-          certCanvas.width = Math.ceil(scaledViewport.width);
-          certCanvas.height = Math.ceil(scaledViewport.height);
-          const ctx = certCanvas.getContext('2d', { alpha: false });
-
-          return page.render({ canvasContext: ctx, viewport: scaledViewport }).promise.then(() => {
-            if (token !== certRenderToken) return;
-            setCertViewerState('canvas');
-            try {
-              certPreviewCache.set(safeUrl, {
-                dataUrl: certCanvas.toDataURL('image/png'),
-                ratio
-              });
-            } catch {
-              // Ignore canvas serialization issues if any
-            }
-          });
-        })
-        .catch(() => {
-          useNativeFallback();
+          setCertViewerState('canvas');
+          try {
+            certPreviewCache.set(safeUrl, {
+              dataUrl: certCanvas.toDataURL('image/png'),
+              ratio
+            });
+          } catch {
+            // Ignore canvas serialization issues if any
+          }
         });
-    } catch {
-      useNativeFallback();
-    }
+      })
+      .catch(() => {
+        useNativeFallback();
+      });
   }
 
   function openCertModal(certUrl, title, aspectRatio) {
@@ -755,47 +865,54 @@ document.addEventListener('DOMContentLoaded', () => {
   }
 
   // ----------------------------------------------------
-  // 12. Reading Progress, Navbar Glass State, Scroll Spy & Spotlight
+  // 12. Zero-Reflow Scroll Sync & Delegated Desktop Spotlight
   // ----------------------------------------------------
-  const navbar = document.querySelector('.navbar');
-  const scrollProgressBar = document.getElementById('scroll-progress-bar');
-  const sections = document.querySelectorAll('main section[id]');
-  const navLinks = document.querySelectorAll('.nav-link');
-  const backToTopBtn = document.getElementById('back-to-top');
   let scrollTicking = false;
+  let resizeTimer = 0;
 
-  function updateScrollProgressAndNavbar() {
-    const scrollTop = window.scrollY;
-    const maxScroll = Math.max(0, document.documentElement.scrollHeight - window.innerHeight);
+  function updateScrollProgressAndNavbar(scrollTop) {
+    const maxScroll = layoutMetrics.maxScroll;
     const progress = maxScroll > 0 ? Math.min(Math.max(scrollTop / maxScroll, 0), 1) : 0;
+    const rounded = Number(progress.toFixed(3));
 
-    if (scrollProgressBar) {
+    if (scrollProgressBar && rounded !== scrollState.progress) {
       scrollProgressBar.style.setProperty('--scroll-progress', progress.toFixed(4));
+      scrollState.progress = rounded;
     }
-    if (navbar) {
-      navbar.classList.toggle('is-scrolled', scrollTop > 24);
+
+    const isScrolled = scrollTop > 24;
+    if (navbar && isScrolled !== scrollState.scrolled) {
+      navbar.classList.toggle('is-scrolled', isScrolled);
+      scrollState.scrolled = isScrolled;
     }
   }
 
-  function updateBackToTopVisibility() {
+  function updateBackToTopVisibility(scrollTop) {
     if (!backToTopBtn) return;
-    const isPastIntro = window.scrollY > 320;
-    backToTopBtn.classList.toggle('is-visible', isPastIntro);
-    backToTopBtn.setAttribute('aria-hidden', String(!isPastIntro));
+    const isPastIntro = scrollTop > 320;
+    if (isPastIntro !== scrollState.backToTop) {
+      backToTopBtn.classList.toggle('is-visible', isPastIntro);
+      backToTopBtn.setAttribute('aria-hidden', String(!isPastIntro));
+      scrollState.backToTop = isPastIntro;
+    }
   }
 
-  function updateActiveNavLink() {
+  function updateActiveNavLink(scrollTop) {
     let current = '';
-    const scrollMarker = window.scrollY + 180;
-    sections.forEach(section => {
-      if (scrollMarker >= section.offsetTop) {
-        current = section.getAttribute('id') || '';
+    const scrollMarker = scrollTop + 180;
+    const offsets = layoutMetrics.sectionOffsets;
+    for (let i = 0; i < offsets.length; i += 1) {
+      if (scrollMarker >= offsets[i].top) {
+        current = offsets[i].id;
       }
-    });
+    }
 
-    navLinks.forEach(link => {
-      link.classList.toggle('active', link.getAttribute('href') === `#${current}`);
-    });
+    if (current !== scrollState.activeSection) {
+      navLinks.forEach(link => {
+        link.classList.toggle('active', link.getAttribute('href') === `#${current}`);
+      });
+      scrollState.activeSection = current;
+    }
   }
 
   if (backToTopBtn) {
@@ -810,15 +927,30 @@ document.addEventListener('DOMContentLoaded', () => {
   }
 
   function runScrollSync() {
-    updateScrollProgressAndNavbar();
-    updateBackToTopVisibility();
-    updateActiveNavLink();
-    updateTimelineBusProgress();
+    const scrollTop = window.scrollY;
+    updateScrollProgressAndNavbar(scrollTop);
+    updateBackToTopVisibility(scrollTop);
+    updateActiveNavLink(scrollTop);
+    updateTimelineBusProgress(scrollTop);
   }
 
+  refreshLayoutMetrics();
   runScrollSync();
 
+  window.addEventListener('load', () => {
+    refreshLayoutMetrics();
+    runScrollSync();
+  }, { once: true });
+
+  if (document.fonts && document.fonts.ready) {
+    document.fonts.ready.then(() => {
+      refreshLayoutMetrics();
+      runScrollSync();
+    });
+  }
+
   window.addEventListener('scroll', () => {
+    activeSpotRect = null;
     if (!scrollTicking) {
       window.requestAnimationFrame(() => {
         runScrollSync();
@@ -829,28 +961,49 @@ document.addEventListener('DOMContentLoaded', () => {
   }, { passive: true });
 
   window.addEventListener('resize', () => {
-    window.requestAnimationFrame(runScrollSync);
+    clearTimeout(resizeTimer);
+    resizeTimer = setTimeout(() => {
+      refreshLayoutMetrics();
+      runScrollSync();
+    }, 120);
   }, { passive: true });
 
-  // Desktop-only subtle spotlight border glow (zero overhead on touch devices)
-  if (window.matchMedia('(hover: hover) and (pointer: fine)').matches && !prefersReducedMotion()) {
-    document.querySelectorAll('.glass-card').forEach(card => {
-      let spotFrame = 0;
-      let nextX = 0;
-      let nextY = 0;
+  // Single delegated pointermove listener for desktop spotlight (zero overhead on touch)
+  const mainContent = document.getElementById('main-content');
+  if (mainContent && window.matchMedia('(hover: hover) and (pointer: fine)').matches && !prefersReducedMotion()) {
+    let spotFrame = 0;
+    let nextX = 0;
+    let nextY = 0;
 
-      card.addEventListener('pointermove', (event) => {
-        const rect = card.getBoundingClientRect();
-        nextX = event.clientX - rect.left;
-        nextY = event.clientY - rect.top;
-        if (!spotFrame) {
-          spotFrame = window.requestAnimationFrame(() => {
-            card.style.setProperty('--spot-x', `${nextX}px`);
-            card.style.setProperty('--spot-y', `${nextY}px`);
-            spotFrame = 0;
-          });
-        }
-      }, { passive: true });
-    });
+    mainContent.addEventListener('pointermove', (event) => {
+      const card = event.target.closest('.glass-card');
+      if (!card) {
+        activeSpotCard = null;
+        activeSpotRect = null;
+        return;
+      }
+
+      if (card !== activeSpotCard || !activeSpotRect) {
+        activeSpotCard = card;
+        activeSpotRect = card.getBoundingClientRect();
+      }
+
+      nextX = event.clientX - activeSpotRect.left;
+      nextY = event.clientY - activeSpotRect.top;
+      if (!spotFrame) {
+        spotFrame = window.requestAnimationFrame(() => {
+          if (activeSpotCard) {
+            activeSpotCard.style.setProperty('--spot-x', `${nextX}px`);
+            activeSpotCard.style.setProperty('--spot-y', `${nextY}px`);
+          }
+          spotFrame = 0;
+        });
+      }
+    }, { passive: true });
+
+    mainContent.addEventListener('pointerleave', () => {
+      activeSpotCard = null;
+      activeSpotRect = null;
+    }, { passive: true });
   }
 });
