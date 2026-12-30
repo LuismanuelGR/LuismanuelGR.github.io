@@ -376,7 +376,7 @@
                 <span class="tag-pill"><i class="fa-solid fa-arrows-spin" aria-hidden="true"></i> Transformación Digital</span>
               </div>
               <div class="degree-actions">
-                <a href="https://iglesys.primeweb-ve.com/" target="_blank" rel="noopener noreferrer"
+                <a href="https://www.iglesys.primeweb-ve.com/" target="_blank" rel="noopener noreferrer"
                   class="btn btn-secondary btn-sm">
                   <i class="fa-solid fa-arrow-up-right-from-square" aria-hidden="true"></i> Visitar Plataforma (IgleSys)
                 </a>
@@ -516,125 +516,452 @@
       </div>
     </section>
 
-    <!-- Featured Projects Section (Case Studies) -->
+    <!-- Featured Projects Section -->
     <section id="projects">
       <div class="container">
         <span class="section-tag">
-          <i class="fa-solid fa-diagram-project" aria-hidden="true"></i> Casos de Estudio Técnicos
+          <i class="fa-solid fa-diagram-project" aria-hidden="true"></i> Arquitectura Web &amp; Sistemas en Producción
         </span>
         <h2 class="section-title">Proyectos Destacados</h2>
         <p class="section-subtitle">
-          Proyecto público con código abierto y mención de participación en iniciativas privadas con repositorio clasificado.
+          Plataformas web, sistemas ERP, tiendas online y portales desplegados en producción. Los proyectos comerciales e institucionales mantienen repositorio clasificado por confidencialidad.
         </p>
 
-        <div class="projects-grid projects-grid--featured">
+        <!-- Block 1: Open Source Flagship -->
+        <article class="glass-card project-card project-flagship-card">
+          <div class="project-spec-bar">
+            <span class="project-spec-id">SYS-WEB // OPEN SOURCE</span>
+            <span class="status-chip status-chip--live">
+              <span class="status-dot status-dot--live" aria-hidden="true"></span> Publicado
+            </span>
+          </div>
 
-          <!-- Project: Portafolio Interactivo -->
-          <article class="glass-card project-card">
+          <div class="project-flagship-grid">
+            <div class="project-flagship-main">
+              <div class="project-header">
+                <span class="hero-pill hero-pill--cyan hero-pill--compact">
+                  <i class="fa-solid fa-globe" aria-hidden="true"></i> luismanuelgr.github.io
+                </span>
+                <span class="project-kind">Web App Estática</span>
+                <h3 class="project-title">Portafolio Interactivo de Alto Rendimiento</h3>
+              </div>
+
+              <div class="project-case-study">
+                <div class="case-block">
+                  <span class="case-label"><i class="fa-solid fa-triangle-exclamation" aria-hidden="true"></i> Problema</span>
+                  <p>Presentar trayectoria, proyectos y certificaciones verificables en una interfaz rápida, accesible y consistente entre escritorio y móvil.</p>
+                </div>
+                <div class="case-block">
+                  <span class="case-label case-label--solution"><i class="fa-solid fa-circle-check" aria-hidden="true"></i> Solución</span>
+                  <p>Arquitectura web ligera desplegada en GitHub Pages con tema oscuro/claro persistente, filtros dinámicos sin saltos de layout, visor modal de PDFs y formulario directo.</p>
+                </div>
+              </div>
+            </div>
+
+            <div class="project-flagship-side">
+              <div class="project-stack-group">
+                <span class="tech-stack-label">Stack &amp; Arquitectura</span>
+                <div class="project-tech" aria-label="Tecnologías y herramientas utilizadas">
+                  <span class="tag-pill">HTML5 Semántico</span>
+                  <span class="tag-pill">CSS3 Responsive</span>
+                  <span class="tag-pill">JavaScript Vanilla</span>
+                  <span class="tag-pill">GitHub Pages</span>
+                  <span class="tag-pill">SEO &amp; A11y</span>
+                </div>
+              </div>
+
+              <div class="project-links">
+                <a href="https://luismanuelgr.github.io/" target="_blank" rel="noopener noreferrer"
+                  class="btn btn-primary btn-sm">
+                  <i class="fa-solid fa-arrow-up-right-from-square" aria-hidden="true"></i> Demo en Vivo
+                </a>
+                <a href="https://github.com/LuismanuelGR/luismanuelgr.github.io" target="_blank" rel="noopener noreferrer"
+                  class="btn btn-secondary btn-sm">
+                  <i class="fa-brands fa-github" aria-hidden="true"></i> Ver Código
+                </a>
+              </div>
+            </div>
+          </div>
+        </article>
+
+        <!-- Block 2: Filterable Catalog of 10 Live Platforms (Classified Repositories) -->
+        <div class="projects-catalog-header">
+          <div>
+            <h3 class="projects-catalog-title">Plataformas Web en Producción</h3>
+            <p class="card-copy card-copy--sm">
+              Despliegues comerciales, sistemas ERP y portales institucionales cuyo código fuente permanece privado.
+            </p>
+          </div>
+          <span class="status-chip status-chip--private">
+            <i class="fa-solid fa-lock" aria-hidden="true"></i> 9 Proyectos · Repositorio Clasificado
+          </span>
+        </div>
+
+        <div class="projects-filter" role="group" aria-label="Filtrar proyectos por categoría">
+          <button type="button" class="filter-btn active" data-filter="all">
+            Todos <span class="filter-count">9</span>
+          </button>
+          <button type="button" class="filter-btn" data-filter="erp">
+            ERP &amp; Plataformas <span class="filter-count">4</span>
+          </button>
+          <button type="button" class="filter-btn" data-filter="commerce">
+            E-Commerce <span class="filter-count">3</span>
+          </button>
+          <button type="button" class="filter-btn" data-filter="institutional">
+            Institucional <span class="filter-count">2</span>
+          </button>
+        </div>
+
+        <div class="projects-catalog-grid">
+
+          <!-- ERP 01: NexusStock 360 -->
+          <article class="glass-card project-catalog-card" data-project-category="erp">
             <div class="project-spec-bar">
-              <span class="project-spec-id">SYS-WEB // PROD</span>
-              <span class="status-chip status-chip--live">
-                <span class="status-dot status-dot--live" aria-hidden="true"></span> Publicado
+              <span class="project-spec-id">SYS-ERP // 01</span>
+              <span class="confidential-badge">
+                <i class="fa-solid fa-lock" aria-hidden="true"></i> Repositorio clasificado
               </span>
             </div>
-            <div class="project-header">
-              <span class="hero-pill hero-pill--cyan hero-pill--compact">
-                <i class="fa-solid fa-globe" aria-hidden="true"></i> luismanuelgr.github.io
-              </span>
-              <span class="project-kind">Web App Estática</span>
-              <h3 class="project-title">Portafolio Interactivo de Alto Rendimiento</h3>
-            </div>
-
-            <div class="project-case-study">
-              <div class="case-block">
-                <span class="case-label"><i class="fa-solid fa-triangle-exclamation" aria-hidden="true"></i> Problema</span>
-                <p>Presentar trayectoria, proyectos y certificaciones verificables en una interfaz rápida, accesible y consistente entre escritorio y móvil.</p>
+            <div class="catalog-card-head">
+              <div class="project-icon project-icon--erp" aria-hidden="true">
+                <i class="fa-solid fa-boxes-stacked"></i>
               </div>
-              <div class="case-block">
-                <span class="case-label case-label--solution"><i class="fa-solid fa-circle-check" aria-hidden="true"></i> Solución</span>
-                <p>Arquitectura web ligera desplegada en GitHub Pages con tema oscuro/claro persistente, filtros dinámicos sin saltos de layout, visor modal de PDFs y formulario directo.</p>
+              <div class="catalog-card-meta">
+                <h4 class="catalog-card-title">NexusStock 360</h4>
+                <span class="project-domain">nexusstock360.primeweb-ve.com</span>
               </div>
             </div>
-
-            <div class="project-stack-group">
-              <span class="tech-stack-label">Stack &amp; Arquitectura</span>
-              <div class="project-tech" aria-label="Tecnologías y herramientas utilizadas">
-                <span class="tag-pill">HTML5 Semántico</span>
-                <span class="tag-pill">CSS3 Responsive</span>
-                <span class="tag-pill">JavaScript Vanilla</span>
-                <span class="tag-pill">GitHub Pages</span>
-                <span class="tag-pill">SEO &amp; A11y</span>
-              </div>
+            <p class="catalog-card-desc">
+              Plataforma ERP de inventario multi-tenant con gestión en doble moneda (Bs / USD) y API autenticada.
+            </p>
+            <div class="project-tech" aria-label="Tecnologías y enfoque">
+              <span class="tag-pill">ERP Multi-Tenant</span>
+              <span class="tag-pill">Inventario</span>
+              <span class="tag-pill">Doble Moneda</span>
+              <span class="tag-pill">API</span>
             </div>
-
-            <div class="project-links">
-              <a href="https://luismanuelgr.github.io/" target="_blank" rel="noopener noreferrer"
-                class="btn btn-primary btn-sm">
-                <i class="fa-solid fa-arrow-up-right-from-square" aria-hidden="true"></i> Demo en Vivo
-              </a>
-              <a href="https://github.com/LuismanuelGR/luismanuelgr.github.io" target="_blank" rel="noopener noreferrer"
+            <div class="catalog-card-actions">
+              <a href="https://nexusstock360.primeweb-ve.com/" target="_blank" rel="noopener noreferrer"
                 class="btn btn-secondary btn-sm">
-                <i class="fa-brands fa-github" aria-hidden="true"></i> Código
+                <i class="fa-solid fa-arrow-up-right-from-square" aria-hidden="true"></i> Visitar Sitio Web
               </a>
             </div>
           </article>
 
-          <!-- Confidential Projects Participation Note -->
-          <aside class="glass-card confidential-card" aria-label="Participación en proyectos clasificados">
+          <!-- ERP 02: Consolitex -->
+          <article class="glass-card project-catalog-card" data-project-category="erp">
             <div class="project-spec-bar">
-              <span class="project-spec-id">SYS-NDA // PRIVADO</span>
-              <span class="status-chip status-chip--private">
-                <i class="fa-solid fa-lock" aria-hidden="true"></i> Clasificado
+              <span class="project-spec-id">SYS-ERP // 02</span>
+              <span class="confidential-badge">
+                <i class="fa-solid fa-lock" aria-hidden="true"></i> Repositorio clasificado
               </span>
             </div>
-            <div class="project-header">
-              <span class="hero-pill hero-pill--violet hero-pill--compact">
-                <i class="fa-solid fa-shield-halved" aria-hidden="true"></i> Acceso Restringido
-              </span>
-              <h3 class="project-title">Participación en Proyectos Clasificados</h3>
-              <p class="card-copy card-copy--sm">
-                Por políticas de confidencialidad, el código fuente y los repositorios de los siguientes proyectos no se publican.
-              </p>
-            </div>
-
-            <div class="confidential-list">
-              <div class="confidential-item">
-                <div class="confidential-item-header">
-                  <h4>Sistema SISPRO</h4>
-                  <span class="confidential-badge">
-                    <i class="fa-solid fa-shield-halved" aria-hidden="true"></i> Repositorio clasificado
-                  </span>
-                </div>
-                <span class="confidential-org">Papeles Venezolanos, C.A.</span>
-                <p>Participación en la implementación y automatización de procesos en áreas productivas.</p>
+            <div class="catalog-card-head">
+              <div class="project-icon project-icon--erp" aria-hidden="true">
+                <i class="fa-solid fa-building"></i>
               </div>
-
-              <div class="confidential-item">
-                <div class="confidential-item-header">
-                  <h4>Aplicación Web de Gestión Interna (IgleSys)</h4>
-                  <span class="confidential-badge">
-                    <i class="fa-solid fa-shield-halved" aria-hidden="true"></i> Repositorio clasificado
-                  </span>
-                </div>
-                <span class="confidential-org">I.C.E. Cristo el Redentor</span>
-                <p>Participación en el diseño e implementación de la plataforma web para procesos internos.</p>
-                <div class="confidential-item-actions">
-                  <a href="https://iglesys.primeweb-ve.com/" target="_blank" rel="noopener noreferrer"
-                    class="btn btn-secondary btn-sm">
-                    <i class="fa-solid fa-arrow-up-right-from-square" aria-hidden="true"></i> Visitar Plataforma
-                  </a>
-                </div>
+              <div class="catalog-card-meta">
+                <h4 class="catalog-card-title">Consolitex</h4>
+                <span class="project-domain">consolitex-fawn.vercel.app</span>
               </div>
             </div>
-
-            <div class="project-links">
-              <a href="#contact" class="btn btn-ghost btn-sm">
-                <i class="fa-solid fa-comments" aria-hidden="true"></i> Consultar Experiencia
+            <p class="catalog-card-desc">
+              Plataforma inmobiliaria moderna con búsqueda inteligente de propiedades, colecciones y portal ERP integrado.
+            </p>
+            <div class="project-tech" aria-label="Tecnologías y enfoque">
+              <span class="tag-pill">PropTech</span>
+              <span class="tag-pill">Búsqueda Inteligente</span>
+              <span class="tag-pill">Portal ERP</span>
+              <span class="tag-pill">Vercel</span>
+            </div>
+            <div class="catalog-card-actions">
+              <a href="https://consolitex-fawn.vercel.app/" target="_blank" rel="noopener noreferrer"
+                class="btn btn-secondary btn-sm">
+                <i class="fa-solid fa-arrow-up-right-from-square" aria-hidden="true"></i> Visitar Sitio Web
               </a>
             </div>
-          </aside>
+          </article>
+
+          <!-- ERP 03: PRIME-WEB -->
+          <article class="glass-card project-catalog-card" data-project-category="erp">
+            <div class="project-spec-bar">
+              <span class="project-spec-id">SYS-WEB // 03</span>
+              <span class="confidential-badge">
+                <i class="fa-solid fa-lock" aria-hidden="true"></i> Repositorio clasificado
+              </span>
+            </div>
+            <div class="catalog-card-head">
+              <div class="project-icon project-icon--erp" aria-hidden="true">
+                <i class="fa-solid fa-layer-group"></i>
+              </div>
+              <div class="catalog-card-meta">
+                <h4 class="catalog-card-title">PRIME-WEB</h4>
+                <span class="project-domain">primeweb-ve.com</span>
+              </div>
+            </div>
+            <p class="catalog-card-desc">
+              Firma tecnológica y estudio de desarrollo enfocado en plataformas web ultrarrápidas, tiendas online y sistemas ERP a medida.
+            </p>
+            <div class="project-tech" aria-label="Tecnologías y enfoque">
+              <span class="tag-pill">Estudio TI</span>
+              <span class="tag-pill">Software a Medida</span>
+              <span class="tag-pill">Alto Rendimiento</span>
+              <span class="tag-pill">ERP</span>
+            </div>
+            <div class="catalog-card-actions">
+              <a href="https://www.primeweb-ve.com/" target="_blank" rel="noopener noreferrer"
+                class="btn btn-secondary btn-sm">
+                <i class="fa-solid fa-arrow-up-right-from-square" aria-hidden="true"></i> Visitar Sitio Web
+              </a>
+            </div>
+          </article>
+
+          <!-- ERP 04: Cerrajería García -->
+          <article class="glass-card project-catalog-card" data-project-category="erp">
+            <div class="project-spec-bar">
+              <span class="project-spec-id">SYS-ERP // 04</span>
+              <span class="confidential-badge">
+                <i class="fa-solid fa-lock" aria-hidden="true"></i> Repositorio clasificado
+              </span>
+            </div>
+            <div class="catalog-card-head">
+              <div class="project-icon project-icon--erp" aria-hidden="true">
+                <i class="fa-solid fa-key"></i>
+              </div>
+              <div class="catalog-card-meta">
+                <h4 class="catalog-card-title">Cerrajería García</h4>
+                <span class="project-domain">cerrajeriagarcia245.com</span>
+              </div>
+            </div>
+            <p class="catalog-card-desc">
+              Sitio corporativo de servicios profesionales en Guacara y Valencia con acceso integrado a sistema ERP operativo.
+            </p>
+            <div class="project-tech" aria-label="Tecnologías y enfoque">
+              <span class="tag-pill">Web Corporativa</span>
+              <span class="tag-pill">Acceso ERP</span>
+              <span class="tag-pill">SEO Local</span>
+              <span class="tag-pill">Responsive</span>
+            </div>
+            <div class="catalog-card-actions">
+              <a href="https://cerrajeriagarcia245.com/" target="_blank" rel="noopener noreferrer"
+                class="btn btn-secondary btn-sm">
+                <i class="fa-solid fa-arrow-up-right-from-square" aria-hidden="true"></i> Visitar Sitio Web
+              </a>
+            </div>
+          </article>
+
+          <!-- Commerce 05: RepuestosHub -->
+          <article class="glass-card project-catalog-card" data-project-category="commerce">
+            <div class="project-spec-bar">
+              <span class="project-spec-id">SYS-ECOM // 05</span>
+              <span class="confidential-badge">
+                <i class="fa-solid fa-lock" aria-hidden="true"></i> Repositorio clasificado
+              </span>
+            </div>
+            <div class="catalog-card-head">
+              <div class="project-icon project-icon--commerce" aria-hidden="true">
+                <i class="fa-solid fa-car-rear"></i>
+              </div>
+              <div class="catalog-card-meta">
+                <h4 class="catalog-card-title">RepuestosHub</h4>
+                <span class="project-domain">repuestoshub-nine.vercel.app</span>
+              </div>
+            </div>
+            <p class="catalog-card-desc">
+              Plataforma comparadora de precios y disponibilidad de repuestos automotrices en el estado Carabobo.
+            </p>
+            <div class="project-tech" aria-label="Tecnologías y enfoque">
+              <span class="tag-pill">Comparador</span>
+              <span class="tag-pill">Catálogo Web</span>
+              <span class="tag-pill">Automotriz</span>
+              <span class="tag-pill">Vercel</span>
+            </div>
+            <div class="catalog-card-actions">
+              <a href="https://repuestoshub-nine.vercel.app/" target="_blank" rel="noopener noreferrer"
+                class="btn btn-secondary btn-sm">
+                <i class="fa-solid fa-arrow-up-right-from-square" aria-hidden="true"></i> Visitar Sitio Web
+              </a>
+            </div>
+          </article>
+
+          <!-- Commerce 06: Zafiros Men & Kids -->
+          <article class="glass-card project-catalog-card" data-project-category="commerce">
+            <div class="project-spec-bar">
+              <span class="project-spec-id">SYS-ECOM // 06</span>
+              <span class="confidential-badge">
+                <i class="fa-solid fa-lock" aria-hidden="true"></i> Repositorio clasificado
+              </span>
+            </div>
+            <div class="catalog-card-head">
+              <div class="project-icon project-icon--commerce" aria-hidden="true">
+                <i class="fa-solid fa-bag-shopping"></i>
+              </div>
+              <div class="catalog-card-meta">
+                <h4 class="catalog-card-title">Zafiros Men &amp; Kids</h4>
+                <span class="project-domain">zafirosmen.com</span>
+              </div>
+            </div>
+            <p class="catalog-card-desc">
+              Portal multitienda y experiencia e-commerce dual para las colecciones de moda Zafiros Men y Zafiros Kids.
+            </p>
+            <div class="project-tech" aria-label="Tecnologías y enfoque">
+              <span class="tag-pill">E-Commerce</span>
+              <span class="tag-pill">Multitienda</span>
+              <span class="tag-pill">UI Comercial</span>
+              <span class="tag-pill">Responsive</span>
+            </div>
+            <div class="catalog-card-actions">
+              <a href="https://zafirosmen.com/" target="_blank" rel="noopener noreferrer"
+                class="btn btn-secondary btn-sm">
+                <i class="fa-solid fa-arrow-up-right-from-square" aria-hidden="true"></i> Visitar Sitio Web
+              </a>
+            </div>
+          </article>
+
+          <!-- Commerce 07: Swappealo -->
+          <article class="glass-card project-catalog-card" data-project-category="commerce">
+            <div class="project-spec-bar">
+              <span class="project-spec-id">SYS-ECOM // 07</span>
+              <span class="confidential-badge">
+                <i class="fa-solid fa-lock" aria-hidden="true"></i> Repositorio clasificado
+              </span>
+            </div>
+            <div class="catalog-card-head">
+              <div class="project-icon project-icon--commerce" aria-hidden="true">
+                <i class="fa-solid fa-repeat"></i>
+              </div>
+              <div class="catalog-card-meta">
+                <h4 class="catalog-card-title">Swappealo</h4>
+                <span class="project-domain">swappealo.primeweb-ve.com</span>
+              </div>
+            </div>
+            <p class="catalog-card-desc">
+              Marketplace de intercambio de ropa y calzado con publicación de prendas, favoritos, cuentas de usuario y gestión de trueques.
+            </p>
+            <div class="project-tech" aria-label="Tecnologías y enfoque">
+              <span class="tag-pill">Marketplace</span>
+              <span class="tag-pill">Cuentas</span>
+              <span class="tag-pill">Intercambio</span>
+              <span class="tag-pill">Web App</span>
+            </div>
+            <div class="catalog-card-actions">
+              <a href="https://swappealo.primeweb-ve.com/" target="_blank" rel="noopener noreferrer"
+                class="btn btn-secondary btn-sm">
+                <i class="fa-solid fa-arrow-up-right-from-square" aria-hidden="true"></i> Visitar Sitio Web
+              </a>
+            </div>
+          </article>
+
+          <!-- Institutional 08: ICER Venezuela -->
+          <article class="glass-card project-catalog-card" data-project-category="institutional">
+            <div class="project-spec-bar">
+              <span class="project-spec-id">SYS-INST // 08</span>
+              <span class="confidential-badge">
+                <i class="fa-solid fa-lock" aria-hidden="true"></i> Repositorio clasificado
+              </span>
+            </div>
+            <div class="catalog-card-head">
+              <div class="project-icon project-icon--institutional" aria-hidden="true">
+                <i class="fa-solid fa-church"></i>
+              </div>
+              <div class="catalog-card-meta">
+                <h4 class="catalog-card-title">ICER Venezuela</h4>
+                <span class="project-domain">icervzla.com</span>
+              </div>
+            </div>
+            <p class="catalog-card-desc">
+              Sitio web institucional de la Iglesia Cristiana Evangélica Cristo el Redentor en Guacara con ministerios, noticias y ayuda comunitaria.
+            </p>
+            <div class="project-tech" aria-label="Tecnologías y enfoque">
+              <span class="tag-pill">Web Institucional</span>
+              <span class="tag-pill">Contenido</span>
+              <span class="tag-pill">Comunidad</span>
+              <span class="tag-pill">Responsive</span>
+            </div>
+            <div class="catalog-card-actions">
+              <a href="https://icervzla.com/" target="_blank" rel="noopener noreferrer"
+                class="btn btn-secondary btn-sm">
+                <i class="fa-solid fa-arrow-up-right-from-square" aria-hidden="true"></i> Visitar Sitio Web
+              </a>
+            </div>
+          </article>
+
+          <!-- Institutional 09: Golden Hands -->
+          <article class="glass-card project-catalog-card" data-project-category="institutional">
+            <div class="project-spec-bar">
+              <span class="project-spec-id">SYS-INST // 09</span>
+              <span class="confidential-badge">
+                <i class="fa-solid fa-lock" aria-hidden="true"></i> Repositorio clasificado
+              </span>
+            </div>
+            <div class="catalog-card-head">
+              <div class="project-icon project-icon--institutional" aria-hidden="true">
+                <i class="fa-solid fa-hands-holding-circle"></i>
+              </div>
+              <div class="catalog-card-meta">
+                <h4 class="catalog-card-title">Golden Hands</h4>
+                <span class="project-domain">goldenhands.primeweb-ve.com</span>
+              </div>
+            </div>
+            <p class="catalog-card-desc">
+              Portal web de iniciativa estudiantil orientado al servicio social y empoderamiento tecnológico comunitario.
+            </p>
+            <div class="project-tech" aria-label="Tecnologías y enfoque">
+              <span class="tag-pill">Impacto Social</span>
+              <span class="tag-pill">Educación TI</span>
+              <span class="tag-pill">Web Moderna</span>
+              <span class="tag-pill">Accesibilidad</span>
+            </div>
+            <div class="catalog-card-actions">
+              <a href="https://goldenhands.primeweb-ve.com/" target="_blank" rel="noopener noreferrer"
+                class="btn btn-secondary btn-sm">
+                <i class="fa-solid fa-arrow-up-right-from-square" aria-hidden="true"></i> Visitar Sitio Web
+              </a>
+            </div>
+          </article>
 
         </div>
+
+        <!-- Block 3: Compact Participation Strip (Degree Projects — Classified Repositories) -->
+        <aside class="glass-card confidential-degrees-strip" aria-label="Participación en proyectos de grado clasificados">
+          <div class="project-spec-bar">
+            <span class="project-spec-id">SYS-DEG // PARTICIPACIÓN</span>
+            <span class="status-chip status-chip--private">
+              <i class="fa-solid fa-shield-halved" aria-hidden="true"></i> Repositorios Clasificados
+            </span>
+          </div>
+
+          <div class="confidential-degrees-grid">
+            <div class="confidential-item">
+              <div class="confidential-item-header">
+                <h4>Sistema SISPRO</h4>
+                <span class="confidential-badge">
+                  <i class="fa-solid fa-lock" aria-hidden="true"></i> Repositorio clasificado
+                </span>
+              </div>
+              <span class="confidential-org">Papeles Venezolanos, C.A.</span>
+              <p>Participación en la implementación y automatización de procesos en áreas productivas.</p>
+            </div>
+
+            <div class="confidential-item">
+              <div class="confidential-item-header">
+                <h4>Aplicación Web de Gestión Interna (IgleSys)</h4>
+                <span class="confidential-badge">
+                  <i class="fa-solid fa-lock" aria-hidden="true"></i> Repositorio clasificado
+                </span>
+              </div>
+              <span class="confidential-org">I.C.E. Cristo el Redentor</span>
+              <p>Participación en el diseño e implementación de la plataforma web para procesos internos.</p>
+              <div class="confidential-item-actions">
+                <a href="https://www.iglesys.primeweb-ve.com/" target="_blank" rel="noopener noreferrer"
+                  class="btn btn-secondary btn-sm">
+                  <i class="fa-solid fa-arrow-up-right-from-square" aria-hidden="true"></i> Visitar Plataforma
+                </a>
+              </div>
+            </div>
+          </div>
+        </aside>
+
       </div>
     </section>
 
@@ -978,7 +1305,7 @@
 
             <!-- Social Links -->
             <div class="social-links">
-              <a href="https://www.linkedin.com/in/luis-manuel-garc%C3%ADa-rivero-732325324" target="_blank" rel="noopener noreferrer"
+              <a href="https://linkedin.com/in/LuisManuelGarciaRivero" target="_blank" rel="noopener noreferrer"
                 class="btn btn-secondary btn-icon social-btn" aria-label="Perfil de LinkedIn de Luis Manuel García Rivero"
                 title="LinkedIn">
                 <i class="fa-brands fa-linkedin-in" aria-hidden="true"></i>

@@ -584,6 +584,30 @@ main > section + section::after {
   .course-card[data-institution="empowerdata"]::after {
     background: radial-gradient(300px circle at var(--spot-x, 50%) var(--spot-y, 50%), rgba(16, 185, 129, 0.15), transparent 65%);
   }
+  .project-catalog-card[data-project-category="erp"]::after {
+    background: radial-gradient(320px circle at var(--spot-x, 50%) var(--spot-y, 50%), rgba(34, 211, 238, 0.16), transparent 65%);
+  }
+  .project-catalog-card[data-project-category="commerce"]::after {
+    background: radial-gradient(320px circle at var(--spot-x, 50%) var(--spot-y, 50%), rgba(245, 158, 11, 0.15), transparent 65%);
+  }
+  .project-catalog-card[data-project-category="institutional"]::after {
+    background: radial-gradient(320px circle at var(--spot-x, 50%) var(--spot-y, 50%), rgba(139, 92, 246, 0.16), transparent 65%);
+  }
+  .project-catalog-card[data-project-category="erp"]:hover {
+    border-color: rgba(34, 211, 238, 0.55);
+    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.1), 0 18px 28px -8px rgba(2, 6, 23, 0.58), 0 0 24px rgba(6, 182, 212, 0.2);
+  }
+  .project-catalog-card[data-project-category="commerce"]:hover {
+    border-color: rgba(251, 191, 36, 0.55);
+    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.1), 0 18px 28px -8px rgba(2, 6, 23, 0.58), 0 0 24px rgba(245, 158, 11, 0.2);
+  }
+  .project-catalog-card[data-project-category="institutional"]:hover {
+    border-color: rgba(167, 139, 250, 0.55);
+    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.1), 0 18px 28px -8px rgba(2, 6, 23, 0.58), 0 0 24px rgba(139, 92, 246, 0.22);
+  }
+  .project-catalog-card:hover .project-icon i {
+    transform: scale(1.12);
+  }
   .tool-card[data-category="tools"]:hover {
     border-color: rgba(34, 211, 238, 0.55);
     box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.1), 0 18px 28px -8px rgba(2, 6, 23, 0.58), 0 0 24px rgba(6, 182, 212, 0.2);
@@ -1630,7 +1654,204 @@ main > section + section::after {
   gap: 10px;
 }
 
-/* Skills & Courses Filters */
+.project-flagship-card {
+  margin-bottom: 34px;
+}
+
+.project-flagship-grid {
+  display: grid;
+  grid-template-columns: 1.35fr 0.85fr;
+  gap: 24px;
+  align-items: start;
+}
+
+.project-flagship-main {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.project-flagship-side {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 20px;
+  height: 100%;
+  padding-left: 24px;
+  border-left: 1px solid var(--border-color);
+}
+
+.project-flagship-side .project-links {
+  margin-top: auto;
+}
+
+.projects-catalog-header {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 14px 20px;
+  margin-bottom: 20px;
+}
+
+.projects-catalog-title {
+  font-size: 1.45rem;
+  font-weight: 700;
+  color: var(--text-primary);
+  line-height: 1.25;
+  margin-bottom: 4px;
+}
+
+.projects-catalog-header .card-copy--sm {
+  margin-bottom: 0;
+  max-width: 620px;
+}
+
+.projects-catalog-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 20px;
+  align-items: stretch;
+}
+
+.project-catalog-card {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  gap: 14px;
+  padding: 22px;
+}
+
+.catalog-card-head {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+
+.project-icon {
+  width: 46px;
+  height: 46px;
+  flex-shrink: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: var(--radius-md);
+  font-size: 1.25rem;
+  background: rgba(6, 182, 212, 0.14);
+  color: var(--accent-cyan-text);
+  border: 1px solid rgba(56, 189, 248, 0.24);
+}
+
+.project-icon i {
+  transition: transform var(--transition-fast);
+}
+
+.project-icon--erp {
+  background: rgba(6, 182, 212, 0.14);
+  color: var(--accent-cyan-text);
+  border-color: rgba(56, 189, 248, 0.28);
+}
+
+.project-icon--commerce {
+  background: rgba(245, 158, 11, 0.14);
+  color: var(--accent-amber-text);
+  border-color: rgba(251, 191, 36, 0.28);
+}
+
+.project-icon--institutional {
+  background: rgba(139, 92, 246, 0.14);
+  color: var(--accent-violet-text);
+  border-color: rgba(167, 139, 250, 0.28);
+}
+
+.catalog-card-meta {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  min-width: 0;
+  flex: 1;
+}
+
+.catalog-card-title {
+  font-size: 1.12rem;
+  font-weight: 700;
+  color: var(--text-primary);
+  line-height: 1.28;
+}
+
+.project-domain {
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  color: var(--text-muted);
+  overflow-wrap: anywhere;
+  line-height: 1.3;
+}
+
+.catalog-card-desc {
+  font-size: 0.9rem;
+  color: var(--text-secondary);
+  line-height: 1.55;
+}
+
+.project-catalog-card .project-tech {
+  margin-top: 0;
+}
+
+.catalog-card-actions {
+  margin-top: auto;
+  padding-top: 14px;
+  border-top: 1px solid var(--border-color);
+}
+
+.catalog-card-actions .btn {
+  width: 100%;
+}
+
+.confidential-degrees-strip {
+  margin-top: 24px;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.confidential-degrees-strip::before {
+  opacity: 0.75;
+}
+
+.confidential-degrees-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 16px;
+}
+
+.filter-count {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 20px;
+  height: 18px;
+  padding: 0 5px;
+  border-radius: var(--radius-full);
+  background: rgba(148, 163, 184, 0.16);
+  font-family: var(--font-mono);
+  font-size: 0.7rem;
+  font-weight: 600;
+  line-height: 1;
+  opacity: 0.9;
+}
+
+.filter-btn.active .filter-count {
+  background: rgba(34, 211, 238, 0.22);
+  color: #e0f2fe;
+}
+
+[data-theme="light"] .filter-btn.active .filter-count {
+  background: rgba(14, 116, 144, 0.16);
+  color: #0e7490;
+}
+
+/* Skills, Projects & Courses Filters */
+.projects-filter,
 .skills-filter,
 .courses-filter {
   display: flex;
@@ -1649,6 +1870,11 @@ main > section + section::after {
   -webkit-backdrop-filter: blur(12px);
 }
 
+.projects-filter {
+  margin: 0 0 26px;
+}
+
+[data-theme="light"] .projects-filter,
 [data-theme="light"] .skills-filter,
 [data-theme="light"] .courses-filter {
   border-color: rgba(100, 116, 139, 0.2);
@@ -1733,15 +1959,17 @@ main > section + section::after {
 }
 
 /* Smooth & Grid-Safe Filter Animations for Cards */
+.project-catalog-card.filter-hidden,
 .tool-card.filter-hidden,
 .course-card.filter-hidden {
   display: none !important;
 }
 
+.project-catalog-card.filter-visible,
 .tool-card.filter-visible,
 .course-card.filter-visible {
   display: flex !important;
-  animation: filterCardIn 0.24s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+  animation: filterCardIn 0.24s cubic-bezier(0.16, 1, 0.3, 1) both;
 }
 
 @keyframes filterCardIn {
@@ -2550,6 +2778,19 @@ img, video, iframe, svg {
     font-size: 2rem;
   }
 
+  .project-flagship-grid {
+    grid-template-columns: 1fr;
+    gap: 18px;
+  }
+
+  .project-flagship-side {
+    padding-left: 0;
+    padding-top: 18px;
+    border-left: 0;
+    border-top: 1px solid var(--border-color);
+  }
+
+  .projects-catalog-grid,
   .tools-grid,
   .courses-grid {
     grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -2742,6 +2983,7 @@ img, video, iframe, svg {
   .glass-card,
   .floating-badge,
   .btn-secondary,
+  .projects-filter,
   .skills-filter,
   .courses-filter {
     backdrop-filter: none !important;
@@ -2861,7 +3103,8 @@ img, video, iframe, svg {
     font-size: 0.86rem;
   }
 
-  /* Courses filter: contained horizontal touch swipe bar */
+  /* Projects & Courses filters: contained horizontal touch swipe bar */
+  .projects-filter,
   .courses-filter {
     width: 100%;
     flex-wrap: nowrap;
@@ -2875,10 +3118,12 @@ img, video, iframe, svg {
     margin-bottom: 24px;
   }
 
+  .projects-filter::-webkit-scrollbar,
   .courses-filter::-webkit-scrollbar {
     display: none;
   }
 
+  .projects-filter .filter-btn,
   .courses-filter .filter-btn {
     flex: 0 0 auto;
     scroll-snap-align: start;
@@ -2888,6 +3133,8 @@ img, video, iframe, svg {
   }
 
   .projects-grid,
+  .projects-catalog-grid,
+  .confidential-degrees-grid,
   .tools-grid,
   .courses-grid {
     grid-template-columns: 1fr;

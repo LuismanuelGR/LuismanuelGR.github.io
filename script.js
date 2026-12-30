@@ -274,6 +274,25 @@ document.addEventListener('DOMContentLoaded', () => {
   });
 
   // ----------------------------------------------------
+  // 5c. Projects Category Filter
+  // ----------------------------------------------------
+  const projectFilterBtns = document.querySelectorAll('.projects-filter .filter-btn');
+  const projectCatalogCards = document.querySelectorAll('.projects-catalog-grid .project-catalog-card');
+
+  projectFilterBtns.forEach(btn => {
+    btn.setAttribute('aria-pressed', String(btn.classList.contains('active')));
+    btn.addEventListener('click', () => {
+      projectFilterBtns.forEach(b => {
+        b.classList.remove('active');
+        b.setAttribute('aria-pressed', 'false');
+      });
+      btn.classList.add('active');
+      btn.setAttribute('aria-pressed', 'true');
+      animateCardFilter(projectCatalogCards, 'data-project-category', btn.getAttribute('data-filter'));
+    });
+  });
+
+  // ----------------------------------------------------
   // 6. Modal Body Scroll Lock & Focus Trap Helpers
   // ----------------------------------------------------
   let lastFocusedElement = null;
